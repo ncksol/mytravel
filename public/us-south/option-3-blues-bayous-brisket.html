@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option 3: Blues, Bayous &amp; Brisket</title>
+<meta name="description" content="Country stages, Memphis rock-and-roll studios, Delta juke joints, New Orleans jazz parades, cypress swamps, and Austin brisket.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blues, Bayous &amp; Brisket — Southern Road Trip">
+<meta property="og:description" content="Country stages, Memphis rock-and-roll studios, Delta juke joints, New Orleans jazz parades, cypress swamps, and Austin brisket.">
+<meta property="og:image" content="https://ncksol.dev/mytravel/us-south/img/memphis_beale.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #151211;
+  --bg-soft: #201B19;
+  --ink: #F4EDE4;
+  --ink-muted: #BFB4A9;
+  --accent: #E28B3E;
+  --accent2: #66AAB8;
+  --pill-bg: rgba(255,255,255,0.08);
+  --pill-border: rgba(226,139,62,0.34);
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.slide {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(.22,.61,.36,1), visibility 0s linear 0.55s;
+  background: var(--bg);
+}
+.slide.active {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transition: opacity 0.55s cubic-bezier(.22,.61,.36,1), visibility 0s linear 0s;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 10px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.68);
+}
+.section-title {
+  font-family: var(--font-serif); font-size: clamp(2rem, 3.2vw, 3.1rem);
+  font-weight: 600; line-height: 1.04; letter-spacing: -0.01em; color: var(--ink);
+}
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.pill {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.01em;
+  padding: 6px 13px; border-radius: 999px;
+  background: rgba(12,12,16,0.52); border: 1px solid var(--pill-border);
+  color: var(--ink); backdrop-filter: blur(8px);
+}
+.side-copy .pill { background: var(--pill-bg); }
+
+.photo-tag {
+  position: absolute; z-index: 4;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 11px; border-radius: 6px;
+  background: rgba(10,10,12,0.62); color: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.14);
+}
+.photo-tag-top { top: 64px; left: 24px; }
+.photo-tag-top-right { top: 64px; right: 24px; }
+.photo-tag-bl { bottom: 56px; left: 20px; }
+.photo-tag-br { bottom: 56px; right: 20px; }
+
+.bg-photo {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  transform: scale(1.0); transition: transform 14s ease-out;
+}
+.slide.active .bg-photo.kb-zoom { transform: scale(1.045); }
+
+/* COVER */
+.scrim-cover {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90% 65% at 20% 88%, rgba(8,8,12,0.85) 0%, rgba(8,8,12,0) 72%),
+    linear-gradient(180deg, rgba(10,10,12,0.34) 0%, rgba(10,10,12,0.12) 38%, rgba(10,10,12,0.78) 76%, rgba(10,10,12,0.94) 100%);
+}
+.cover-inner {
+  position: relative; z-index: 3; height: 100%;
+  display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: 84px 56px 76px;
+}
+.cover-copy { max-width: 1040px; }
+.cover-title {
+  font-family: var(--font-serif); font-size: clamp(3.6rem, 6.8vw, 6.4rem);
+  font-weight: 600; line-height: 0.95; letter-spacing: -0.02em; color: #fff;
+  text-shadow: 0 6px 32px rgba(0,0,0,0.55);
+}
+.cover-sub {
+  margin-top: 18px; font-size: clamp(1.02rem, 1.35vw, 1.26rem); line-height: 1.5;
+  color: rgba(255,255,255,0.92); max-width: 620px; font-weight: 400;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.55);
+}
+.cover-stops {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px;
+}
+.cover-stop {
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(14,14,18,0.62); color: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px);
+}
+
+/* MAP */
+.map-wrap {
+  height: 100%; display: flex; flex-direction: column;
+  padding: 64px 50px 60px; gap: 15px;
+}
+.map-header {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+}
+.map-lead {
+  max-width: 480px; font-size: 14px; line-height: 1.52; color: var(--ink-muted); text-align: right;
+}
+.map-stage {
+  flex: 1 1 auto; min-height: 0; border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.38);
+}
+.route-svg { width: 100%; height: 100%; display: block; }
+.ribbon {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px;
+}
+.rib-item {
+  background: var(--bg-soft); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;
+}
+.rib-nights {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent);
+}
+.rib-city { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.rib-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.3; }
+
+/* SPLIT */
+.slide-split { display: grid; grid-template-columns: 58fr 42fr; height: 100%; }
+.slide-split.flipped { grid-template-columns: 42fr 58fr; }
+.slide-split.flipped .split-place { order: 2; }
+.slide-split.flipped .split-side { order: 1; }
+.split-place { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.split-place img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.split-side {
+  display: grid; grid-template-rows: 48fr 52fr; height: 100%;
+  background: var(--bg); border-left: 1px solid rgba(255,255,255,0.07);
+}
+.slide-split.flipped .split-side { border-left: none; border-right: 1px solid rgba(255,255,255,0.07); }
+.side-copy {
+  padding: 68px 40px 26px; display: flex; flex-direction: column; justify-content: center;
+}
+.side-copy .eyebrow { text-shadow: none; }
+.stop-title {
+  font-family: var(--font-serif); font-size: clamp(2.15rem, 3.4vw, 3.4rem);
+  font-weight: 600; line-height: 0.98; color: var(--ink);
+}
+.stop-desc {
+  margin-top: 14px; font-size: clamp(0.92rem, 1.06vw, 1.03rem); line-height: 1.55;
+  color: var(--ink-muted); max-width: 460px;
+}
+.side-plate {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.side-plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* HERO & PURE CINEMA */
+.scrim-hero {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 88%, rgba(8,8,12,0.84) 0%, rgba(8,8,12,0) 70%),
+    linear-gradient(180deg, rgba(10,10,12,0.28) 0%, rgba(10,10,12,0.06) 38%, rgba(10,10,12,0.78) 74%, rgba(10,10,12,0.94) 100%);
+}
+.hero-bottom {
+  position: relative; z-index: 3; height: 100%;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+  padding: 84px 56px 76px;
+}
+.hero-copy { max-width: 660px; }
+.hero-title {
+  font-family: var(--font-serif); font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+  font-weight: 600; line-height: 0.98; color: #fff;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.55);
+}
+.hero-desc {
+  margin-top: 14px; font-size: clamp(0.98rem, 1.2vw, 1.14rem); line-height: 1.52;
+  color: rgba(255,255,255,0.92); max-width: 570px;
+  text-shadow: 0 2px 14px rgba(0,0,0,0.55);
+}
+.hero-inset {
+  width: 318px; flex-shrink: 0; border-radius: 14px; overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.22);
+  box-shadow: 0 18px 44px rgba(0,0,0,0.55);
+  background: #111;
+}
+.hero-inset img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.inset-cap {
+  padding: 9px 13px; font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.92);
+  background: rgba(14,14,18,0.94); letter-spacing: 0.02em;
+}
+
+/* DIPTYCH */
+.dip-grid {
+  position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+  background: var(--bg);
+}
+.dip-pane { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.dip-pane img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scrim-diptych {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 60% at 22% 86%, rgba(8,8,12,0.88) 0%, rgba(8,8,12,0) 74%),
+    linear-gradient(180deg, rgba(10,10,12,0.24) 0%, rgba(10,10,12,0.04) 34%, rgba(10,10,12,0.78) 68%, rgba(10,10,12,0.95) 100%);
+}
+.dip-overlay {
+  position: absolute; left: 56px; right: 56px; bottom: 72px; z-index: 3; max-width: 720px;
+}
+
+/* FINALE */
+.slide-finale { display: grid; grid-template-rows: 56fr 44fr; height: 100%; }
+.trip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: var(--bg); min-height: 0; }
+.trip-pane { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.trip-pane img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.trip-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,12,0.22) 0%, rgba(10,10,12,0) 45%, rgba(10,10,12,0.84) 100%);
+}
+.trip-lbl {
+  position: absolute; left: 22px; bottom: 18px; z-index: 2;
+  font-family: var(--font-serif); font-size: 1.65rem; font-weight: 600; color: #fff;
+}
+.fin-body {
+  padding: 26px 54px 66px; display: flex; flex-direction: column; justify-content: center; gap: 18px;
+  background: var(--bg);
+}
+.fin-body .eyebrow { text-shadow: none; }
+.fin-title {
+  font-family: var(--font-serif); font-size: clamp(2rem, 3vw, 2.85rem);
+  font-weight: 600; line-height: 1.05; color: var(--ink);
+}
+.fin-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fin-col {
+  background: var(--bg-soft); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 16px 20px;
+}
+.fin-k {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 6px;
+}
+.fin-v { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+
+/* CHROME */
+.chrome-top {
+  position: fixed; top: 18px; left: 26px; right: 26px; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; pointer-events: none;
+}
+.brand-chip {
+  pointer-events: auto; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(12,12,15,0.64); color: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14);
+}
+.top-actions { pointer-events: auto; display: flex; gap: 8px; }
+.icon-btn {
+  cursor: pointer; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 7px 12px; border-radius: 999px;
+  background: rgba(12,12,15,0.64); color: rgba(255,255,255,0.88);
+  backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.14);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.16); color: #fff; border-color: var(--accent); }
+
+.chrome-bottom {
+  position: fixed; left: 26px; right: 26px; bottom: 16px; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  pointer-events: none;
+}
+.progress-track {
+  pointer-events: auto; flex: 1 1 auto; height: 3px; border-radius: 999px;
+  background: rgba(255,255,255,0.22); overflow: hidden; cursor: pointer;
+}
+.progress-fill {
+  height: 100%; background: var(--accent); width: 4.76%;
+  transition: width 0.35s ease;
+}
+.nav-right { pointer-events: auto; display: flex; align-items: center; gap: 10px; }
+.counter {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: rgba(255,255,255,0.88);
+  background: rgba(12,12,15,0.64); padding: 5px 11px; border-radius: 999px;
+  backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.14);
+}
+.nav-arrow {
+  cursor: pointer; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 15px;
+  background: rgba(12,12,15,0.66); color: #fff;
+  border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s;
+}
+.nav-arrow:hover { background: var(--accent); border-color: var(--accent); color: #111; }
+
+/* MODALS */
+.modal {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(10,10,13,0.94); backdrop-filter: blur(18px);
+  display: none; flex-direction: column; padding: 34px 46px; overflow-y: auto;
+}
+.modal.open { display: flex; }
+.modal-bar {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px;
+}
+.modal-title { font-family: var(--font-serif); font-size: 2rem; font-weight: 600; color: #fff; }
+.ov-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
+}
+.ov-card {
+  position: relative; aspect-ratio: 16/10; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.16); cursor: pointer;
+  background-size: cover; background-position: center; text-align: left;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.ov-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.ov-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.84) 100%);
+}
+.ov-num {
+  position: absolute; top: 9px; left: 11px; z-index: 2;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent);
+}
+.ov-title {
+  position: absolute; left: 11px; right: 11px; bottom: 9px; z-index: 2;
+  font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; color: #fff;
+}
+.credits-list {
+  list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 10px 28px; font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,0.86);
+}
+.cr-meta { color: rgba(255,255,255,0.55); }
+
+@media (max-width: 900px) {
+  .slide-split, .slide-split.flipped { grid-template-columns: 1fr; grid-template-rows: 46fr 54fr; }
+  .slide-split.flipped .split-place { order: 1; }
+  .slide-split.flipped .split-side { order: 2; }
+  .cover-inner, .hero-bottom { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 72px 24px 68px; }
+  .hero-inset { display: none; }
+  .fin-cols { grid-template-columns: 1fr; gap: 10px; }
+  .ribbon { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Enhanced Mobile & Touch Experience */
+html, body { height: 100dvh; touch-action: pan-y; }
+.deck { height: 100dvh; }
+.swipe-hint {
+  display: none;
+  margin-top: 18px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--accent); opacity: 0.92;
+}
+.back-link {
+  text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+}
+
+@media (max-width: 900px) {
+  .route-svg { object-fit: contain; }
+}
+
+@media (max-width: 768px) {
+  .swipe-hint { display: inline-block; }
+  #btnFs { display: none; }
+
+  .chrome-top {
+    top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px;
+  }
+  .brand-chip {
+    font-size: 9px; letter-spacing: 0.1em; padding: 5px 9px;
+    max-width: 44vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .top-actions { gap: 4px; flex-shrink: 0; }
+  .icon-btn { font-size: 9.5px; padding: 5px 8px; letter-spacing: 0.05em; }
+  .cover-copy, .hero-copy, .dip-overlay, .side-copy, .fin-body { max-width: 100%; }
+  .cover-title, .hero-title, .stop-title, .section-title, .fin-title { overflow-wrap: break-word; }
+
+  .chrome-bottom {
+    left: 12px; right: 12px; bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .counter { font-size: 11px; padding: 5px 9px; }
+  .nav-arrow { width: 38px; height: 38px; font-size: 16px; }
+
+  .photo-tag {
+    font-size: 9px; padding: 4px 8px; letter-spacing: 0.06em;
+    max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .photo-tag-top, .photo-tag-top-right { top: 52px; left: 12px; right: auto; }
+  .photo-tag-bl, .photo-tag-br { bottom: 60px; left: 12px; right: auto; }
+
+  .eyebrow { font-size: 10px; letter-spacing: 0.16em; margin-bottom: 6px; }
+  .pills { gap: 5px; margin-top: 12px; }
+  .pill { font-size: 10.5px; padding: 4px 9px; }
+
+  /* Cover mobile */
+  .cover-inner { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 70px 18px 72px; }
+  .cover-title { font-size: clamp(2.55rem, 11.5vw, 3.6rem); line-height: 0.98; }
+  .cover-sub { margin-top: 12px; font-size: 0.95rem; line-height: 1.45; }
+  .cover-stops { gap: 6px; margin-top: 16px; }
+  .cover-stop { font-size: 9.5px; padding: 5px 9px; letter-spacing: 0.08em; }
+
+  /* Map mobile */
+  .map-wrap { padding: 54px 14px 62px; gap: 10px; }
+  .map-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .section-title { font-size: clamp(1.5rem, 6.8vw, 2rem); }
+  .map-lead { text-align: left; font-size: 12px; line-height: 1.4; max-width: none; }
+  .map-stage { min-height: 185px; flex: 1 1 38%; }
+  .ribbon { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .rib-item { padding: 7px 9px; }
+  .rib-nights { font-size: 8.5px; }
+  .rib-city { font-size: 12px; }
+  .rib-note { font-size: 10px; }
+
+  /* Hero & Pure Cinema mobile */
+  .hero-bottom {
+    flex-direction: column; align-items: flex-start; justify-content: flex-end;
+    gap: 14px; padding: 62px 18px 70px;
+  }
+  .hero-title { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .hero-desc { margin-top: 8px; font-size: 0.92rem; line-height: 1.45; }
+  .hero-inset {
+    display: flex; align-items: center; width: 100%; max-width: 340px;
+    border-radius: 10px; border-width: 1.5px; order: -1;
+  }
+  .hero-inset img { width: 108px; height: 72px; flex-shrink: 0; }
+  .inset-cap { font-size: 10.5px; padding: 6px 10px; background: rgba(14,14,18,0.88); flex: 1; }
+
+  /* Split (Place + Plate) mobile: clean 3-band vertical stack via display:contents */
+  .slide-split, .slide-split.flipped {
+    display: flex; flex-direction: column; height: 100%;
+  }
+  .slide-split .split-side, .slide-split.flipped .split-side {
+    display: contents;
+  }
+  .slide-split .split-place, .slide-split.flipped .split-place {
+    order: 1; flex: 0 0 33%; width: 100%; min-height: 0;
+  }
+  .slide-split .side-copy, .slide-split.flipped .side-copy {
+    order: 2; flex: 0 0 auto; padding: 14px 18px 14px;
+    background: var(--bg); border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    max-height: 39%; overflow-y: auto;
+  }
+  .slide-split .side-plate, .slide-split.flipped .side-plate {
+    order: 3; flex: 1 1 28%; width: 100%; min-height: 0; border-top: none;
+  }
+  .stop-title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .stop-desc { margin-top: 7px; font-size: 0.87rem; line-height: 1.44; }
+  .split-place .photo-tag { top: 52px; left: 12px; right: auto; bottom: auto; }
+  .side-plate .photo-tag { top: 10px; left: 12px; right: auto; bottom: auto; }
+
+  /* Diptych mobile: stack vertically so landscape photos stay wide */
+  .dip-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 4px; }
+  .dip-pane:first-child .photo-tag { top: 52px; left: 12px; right: auto; }
+  .dip-pane:last-child .photo-tag { top: 10px; left: 12px; right: auto; }
+  .scrim-diptych {
+    background: linear-gradient(180deg, rgba(10,10,12,0.22) 0%, rgba(10,10,12,0.05) 35%, rgba(10,10,12,0.82) 66%, rgba(10,10,12,0.96) 100%);
+  }
+  .dip-overlay { left: 18px; right: 18px; bottom: 70px; }
+
+  /* Finale mobile */
+  .slide-finale { display: flex; flex-direction: column; height: 100%; }
+  .trip-row { flex: 0 0 32%; gap: 3px; }
+  .trip-lbl { left: 8px; right: 8px; bottom: 8px; font-size: 1rem; line-height: 1.1; }
+  .fin-body {
+    flex: 1 1 68%; padding: 14px 16px 68px; gap: 10px;
+    justify-content: flex-start; overflow-y: auto;
+  }
+  .fin-title { font-size: clamp(1.45rem, 6.4vw, 1.9rem); }
+  .fin-cols { grid-template-columns: 1fr; gap: 8px; }
+  .fin-col { padding: 11px 13px; }
+  .fin-k { font-size: 9.5px; margin-bottom: 3px; }
+  .fin-v { font-size: 12.5px; line-height: 1.42; }
+
+  /* Modals mobile */
+  .modal { padding: 18px 14px 28px; }
+  .modal-title { font-size: 1.35rem; }
+  .ov-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .ov-title { font-size: 0.95rem; }
+  .credits-list { grid-template-columns: 1fr; font-size: 11.5px; }
+}
+
+</style>
+</head>
+<body>
+<div class="chrome-top">
+  <div class="brand-chip" id="brandChip">Option 03 · Blues, Bayous &amp; Brisket</div>
+  <div class="top-actions">
+    <a class="icon-btn back-link" href="./" title="All three trip options">&larr; Trips</a>
+    <button class="icon-btn" id="btnOverview" title="Slide grid (O)">Grid</button>
+    <button class="icon-btn" id="btnCredits" title="Photo credits (C)">Credits</button>
+    <button class="icon-btn" id="btnFs" title="Fullscreen (F)">Full</button>
+  </div>
+</div>
+
+<main class="deck" id="deck">
+<section class="slide slide-cover active" data-index="0" data-title="Cover" data-chip="Option 03 · Blues, Bayous &amp; Brisket">
+  <div class="bg-photo kb-zoom" data-bg="memphis_beale" style="background-position:center 40%"></div>
+  <div class="scrim-cover"></div>
+  <div class="cover-inner">
+    <div class="cover-copy">
+      <div class="eyebrow">Option 03 · The American Music &amp; Smoke Highway</div>
+      <h1 class="cover-title">Blues, Bayous &amp; Brisket</h1>
+      <p class="cover-sub">Country music stages, Memphis rock-and-roll studios, Mississippi Delta juke joints, New Orleans jazz parades, cypress swamps, and Austin brisket.</p>
+      <div class="cover-stops"><span class="cover-stop">Nashville</span><span class="cover-stop">Memphis</span><span class="cover-stop">Delta &amp; Natchez</span><span class="cover-stop">New Orleans</span><span class="cover-stop">Bayou &amp; Houston</span><span class="cover-stop">Austin &amp; Lockhart</span></div>
+    </div>
+      <div class="swipe-hint">Swipe or tap arrows to explore &rarr;</div>
+  </div>
+</section>
+<section class="slide slide-map" data-index="1" data-title="The Journey" data-chip="Option 03 · The Journey">
+  <div class="map-wrap">
+    <div class="map-header">
+      <div>
+        <div class="eyebrow">Six Chapters Down the Blues Highway to Texas</div>
+        <h2 class="section-title">Follow American music from Broadway to Texas smoke</h2>
+      </div>
+      <p class="map-lead">Trace the birthplaces of country, blues, rock and roll, and jazz down the Mississippi River to the Gulf, then swing west into Central Texas barbecue country.</p>
+    </div>
+    <div class="map-stage"><svg viewBox="0 0 1120 480" class="route-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Journey map">
+  <defs>
+    <radialGradient id="mapGlow" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1C1817"/>
+      <stop offset="100%" stop-color="#100D0C"/>
+    </radialGradient>
+  </defs>
+  <rect width="1120" height="480" fill="url(#mapGlow)"/>
+  <g><path d="M765.5,135.6L837.0,136.4L844.2,178.1L854.2,239.5L858.9,253.1L863.4,260.8L861.6,265.6L866.3,268.5L859.3,274.6L859.6,280.7L856.0,289.0L860.0,303.6L857.1,316.4L861.6,329.7L841.5,329.9L755.7,329.9L754.4,336.3L763.5,345.6L762.0,353.6L765.1,357.6L759.1,364.7L753.5,366.3L743.2,358.4L742.1,346.4L739.0,345.1L735.2,354.1L733.8,362.9L723.3,360.5L720.2,286.3L729.6,194.1L735.4,140.9L731.2,135.8L765.5,135.6Z" fill="#181413" stroke="#2B2320" stroke-width="0.8"/><path d="M475.4,62.7L651.6,63.0L655.2,72.3L649.0,78.2L642.5,87.2L668.8,87.2L667.5,96.2L661.5,98.9L660.1,106.3L652.5,114.3L653.2,126.0L649.2,134.5L645.2,135.8L647.6,140.1L641.1,143.8L638.2,152.1L634.0,154.2L634.7,163.8L627.3,166.4L627.5,169.6L619.0,177.6L621.5,182.9L614.1,190.6L607.6,205.5L614.8,211.9L611.2,215.9L613.5,226.0L610.3,232.6L510.7,231.8L493.1,231.8L493.1,206.0L487.3,203.9L479.2,206.3L475.0,201.8L477.2,116.4L469.6,62.7L475.4,62.7Z" fill="#181413" stroke="#2B2320" stroke-width="0.8"/><path d="M906.5,-47.3L915.6,-40.7L922.1,-44.1L937.5,-40.4L942.0,-45.2L947.8,-46.8L949.6,-38.5L954.3,-37.2L959.9,-30.6L958.7,-15.9L963.6,-6.6L970.1,0.5L972.1,6.1L980.0,11.7L985.3,12.5L969.7,25.5L954.7,32.7L954.7,36.4L948.7,39.6L948.2,43.9L940.4,45.7L937.7,51.0L915.9,58.0L880.3,58.2L850.0,56.6L841.9,57.2L796.8,55.3L745.4,56.4L736.5,54.2L737.2,63.0L686.5,62.5L681.6,63.0L683.8,56.9L689.8,59.0L693.2,39.3L691.2,36.7L697.4,28.2L702.1,27.6L717.1,35.1L722.2,31.1L718.4,24.7L720.0,19.7L736.7,15.2L732.9,6.6L738.3,-0.3L742.1,-4.8L752.4,-5.3L755.7,-8.8L759.3,-5.3L764.7,-6.9L774.9,0.3L778.3,-4.8L788.6,-9.6L791.2,-4.8L800.4,-6.6L799.7,-12.0L808.7,-18.1L810.2,-12.5L819.4,-8.0L824.1,-11.2L827.9,-23.4L835.0,-25.8L837.7,-31.9L844.6,-35.9L844.2,-45.5L854.7,-43.3L862.3,-47.9L869.4,-48.1L866.0,-61.4L869.2,-63.5L884.8,-63.5L893.1,-53.4L893.7,-49.2L906.5,-47.3Z" fill="#181413" stroke="#2B2320" stroke-width="0.8"/><path d="M510.7,231.8L610.3,232.6L614.1,238.2L611.2,240.3L610.8,250.2L616.8,256.3L617.7,270.6L612.8,281.8L603.2,288.7L600.7,299.6L596.7,298.5L596.0,316.4L591.1,316.9L594.0,326.5L591.1,329.9L668.2,329.9L664.2,345.9L670.9,356.5L672.4,364.5L677.3,369.5L665.3,376.2L664.4,381.0L674.2,384.2L678.4,376.4L686.9,384.2L686.3,390.3L681.3,392.9L672.2,390.5L673.3,395.0L670.2,402.0L678.0,408.1L690.5,409.9L695.0,417.1L698.5,418.2L692.1,426.4L684.9,424.8L678.9,416.3L663.9,411.8L663.9,403.6L656.6,406.2L657.0,413.1L653.7,419.5L648.3,420.6L644.3,413.4L634.9,413.1L631.5,420.6L625.3,422.7L618.6,418.2L613.2,417.6L608.1,405.7L598.9,400.4L595.4,401.2L591.8,391.1L581.1,392.4L580.8,386.3L570.4,392.1L571.7,396.6L563.7,400.9L551.1,398.8L536.6,392.1L526.4,389.2L504.2,391.6L501.3,393.5L497.8,388.7L507.4,371.4L504.2,362.1L507.1,357.0L505.8,350.4L509.8,345.3L514.1,332.8L513.4,322.5L502.2,302.8L502.0,292.2L493.1,281.5L493.1,231.8L510.7,231.8Z" fill="#292220" stroke="#54453E" stroke-width="1.2"/><path d="M720.2,135.8L731.2,135.8L735.4,140.9L729.6,194.1L720.2,286.3L723.3,360.5L718.9,362.6L709.0,361.6L705.0,358.4L695.2,360.5L681.6,366.1L677.3,369.5L672.4,364.5L670.9,356.5L664.2,345.9L668.2,329.9L591.1,329.9L594.0,326.5L591.1,316.9L596.0,316.4L596.7,298.5L600.7,299.6L603.2,288.7L612.8,281.8L617.7,270.6L616.8,256.3L610.8,250.2L611.2,240.3L614.1,238.2L610.3,232.6L613.5,226.0L611.2,215.9L614.8,211.9L607.6,205.5L614.1,190.6L621.5,182.9L619.0,177.6L627.5,169.6L627.3,166.4L634.7,163.8L634.0,154.2L638.2,152.1L641.1,143.8L647.6,140.1L645.2,135.8L720.2,135.8Z" fill="#292220" stroke="#54453E" stroke-width="1.2"/><path d="M246.5,38.5L469.6,38.5L469.6,62.7L477.2,116.4L475.0,201.8L459.4,196.5L455.3,190.9L444.8,186.1L442.2,190.3L431.7,190.1L429.4,187.4L419.8,192.2L415.8,189.6L407.1,191.9L399.1,199.4L395.9,195.1L387.4,191.7L378.5,191.7L375.6,186.1L365.3,197.0L362.0,190.9L357.3,192.7L353.7,188.8L344.1,185.0L337.0,191.4L333.8,184.8L328.0,184.0L324.7,178.7L316.9,176.5L311.7,181.0L308.4,177.1L300.3,177.6L291.4,173.3L283.1,173.9L280.2,164.6L267.3,164.0L262.4,165.6L253.2,156.3L250.1,156.9L250.1,62.7L176.2,62.7L127.7,62.7L127.7,38.5L166.8,38.8L246.5,38.5Z" fill="#181413" stroke="#2B2320" stroke-width="0.8"/><path d="M737.2,63.0L736.5,54.2L745.4,56.4L796.8,55.3L841.9,57.2L850.0,56.6L880.3,58.2L915.2,58.8L997.1,58.5L995.4,69.9L987.8,72.3L982.6,81.4L975.3,79.5L959.2,88.8L958.1,84.0L952.5,87.2L943.5,98.1L933.0,100.8L923.0,108.2L911.8,108.5L901.8,115.6L898.7,123.6L890.6,124.7L889.5,136.1L837.0,136.4L765.5,135.6L731.2,135.8L720.2,135.8L645.2,135.8L649.2,134.5L653.2,126.0L652.5,114.3L660.1,106.3L661.5,98.9L667.5,96.2L668.8,87.2L676.9,75.0L676.7,63.0L678.9,63.0L681.6,63.0L686.5,62.5L737.2,63.0Z" fill="#292220" stroke="#54453E" stroke-width="1.2"/><path d="M176.2,62.7L250.1,62.7L250.1,156.9L253.2,156.3L262.4,165.6L267.3,164.0L280.2,164.6L283.1,173.9L291.4,173.3L300.3,177.6L308.4,177.1L311.7,181.0L316.9,176.5L324.7,178.7L328.0,184.0L333.8,184.8L337.0,191.4L344.1,185.0L353.7,188.8L357.3,192.7L362.0,190.9L365.3,197.0L375.6,186.1L378.5,191.7L387.4,191.7L395.9,195.1L399.1,199.4L407.1,191.9L415.8,189.6L419.8,192.2L429.4,187.4L431.7,190.1L442.2,190.3L444.8,186.1L455.3,190.9L459.4,196.5L475.0,201.8L479.2,206.3L487.3,203.9L493.1,206.0L493.1,231.8L493.1,281.5L502.0,292.2L502.2,302.8L513.4,322.5L514.1,332.8L509.8,345.3L505.8,350.4L507.1,357.0L504.2,362.1L507.4,371.4L497.8,388.7L501.3,393.5L494.6,393.7L473.4,400.4L465.8,396.6L464.5,388.7L459.1,394.3L455.3,392.9L453.3,399.8L457.6,402.8L458.2,411.8L450.6,421.4L438.4,433.3L413.8,446.1L411.3,444.0L404.0,447.2L403.7,444.2L393.7,446.4L389.0,440.2L386.1,441.6L396.8,454.1L389.0,458.1L381.6,455.7L380.5,464.4L371.4,473.5L362.0,490.2L355.9,507.8L351.5,506.4L350.4,512.8L355.1,511.2L352.8,524.0L349.7,524.5L349.5,531.7L353.3,535.7L354.4,550.3L358.9,555.4L360.0,564.7L363.5,572.9L351.0,578.0L345.9,571.6L336.3,569.2L323.6,569.7L312.6,561.7L304.4,560.9L298.1,554.6L289.6,552.4L283.8,546.3L280.0,531.7L272.6,522.9L273.5,515.5L270.2,507.5L271.3,500.6L266.2,492.9L261.9,492.1L255.0,485.2L252.8,476.4L246.7,468.4L238.0,461.8L233.8,447.2L229.8,443.2L224.4,431.5L222.6,421.9L217.5,415.0L208.8,408.9L206.8,404.6L198.7,400.9L192.5,390.3L174.6,387.9L163.9,388.4L154.7,384.7L152.7,389.7L142.9,391.3L135.5,401.4L131.0,417.6L128.6,417.9L123.0,427.5L116.3,427.7L106.3,420.3L81.0,408.3L76.1,402.0L66.3,395.8L59.4,382.0L58.9,369.5L52.0,359.4L50.4,350.7L46.0,345.1L30.1,336.8L21.6,325.7L14.7,321.7L7.3,312.1L-3.0,307.1L-10.1,294.3L-16.1,291.6L-20.8,286.1L-19.7,281.3L125.0,281.3L125.0,232.6L125.9,183.4L126.1,62.7L176.2,62.7Z" fill="#292220" stroke="#54453E" stroke-width="1.2"/></g>
+  <g><text x="845.4" y="108.9" fill="rgba(244,237,228,0.20)" font-size="11.5" font-weight="600" letter-spacing="2.4" text-anchor="middle" font-family="var(--font-sans)">TENNESSEE</text><text x="678.3" y="244.9" fill="rgba(244,237,228,0.20)" font-size="11.5" font-weight="600" letter-spacing="2.4" text-anchor="middle" font-family="var(--font-sans)">MISSISSIPPI</text><text x="547.8" y="324.9" fill="rgba(244,237,228,0.20)" font-size="11.5" font-weight="600" letter-spacing="2.4" text-anchor="middle" font-family="var(--font-sans)">LOUISIANA</text><text x="368.3" y="295.8" fill="rgba(244,237,228,0.20)" font-size="11.5" font-weight="600" letter-spacing="2.4" text-anchor="middle" font-family="var(--font-sans)">TEXAS</text></g>
+  <g><path d="M789.1,79.2 Q728.7,120.7 655.9,128.4" fill="none" stroke="#E28B3E" stroke-width="10" opacity="0.16" stroke-linecap="round"/><path d="M789.1,79.2 Q728.7,120.7 655.9,128.4" fill="none" stroke="#E28B3E" stroke-width="3.2" opacity="0.95" stroke-linecap="round"/><path d="M655.9,128.4 Q609.2,209.4 600.7,302.6" fill="none" stroke="#E28B3E" stroke-width="10" opacity="0.16" stroke-linecap="round"/><path d="M655.9,128.4 Q609.2,209.4 600.7,302.6" fill="none" stroke="#E28B3E" stroke-width="3.2" opacity="0.95" stroke-linecap="round"/><path d="M600.7,302.6 Q613.0,351.9 654.9,380.7" fill="none" stroke="#E28B3E" stroke-width="10" opacity="0.16" stroke-linecap="round"/><path d="M600.7,302.6 Q613.0,351.9 654.9,380.7" fill="none" stroke="#E28B3E" stroke-width="3.2" opacity="0.95" stroke-linecap="round"/><path d="M654.9,380.7 Q547.8,405.3 438.9,390.0" fill="none" stroke="#E28B3E" stroke-width="10" opacity="0.16" stroke-linecap="round"/><path d="M654.9,380.7 Q547.8,405.3 438.9,390.0" fill="none" stroke="#E28B3E" stroke-width="3.2" opacity="0.95" stroke-linecap="round"/><path d="M438.9,390.0 Q386.6,393.2 342.1,365.4" fill="none" stroke="#E28B3E" stroke-width="10" opacity="0.16" stroke-linecap="round"/><path d="M438.9,390.0 Q386.6,393.2 342.1,365.4" fill="none" stroke="#E28B3E" stroke-width="3.2" opacity="0.95" stroke-linecap="round"/></g>
+  <g><circle cx="789.1" cy="79.2" r="13.5" fill="#E28B3E" opacity="0.22"/><circle cx="789.1" cy="79.2" r="7.5" fill="#F4EDE4" stroke="#E28B3E" stroke-width="2.6"/><text x="803.1" y="75.2" fill="#F4EDE4" font-size="15.5" font-weight="700" text-anchor="start" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4.5" stroke-linejoin="round">Nashville</text><text x="803.1" y="90.2" fill="#E28B3E" font-size="11" font-weight="600" letter-spacing="0.4" text-anchor="start" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4" stroke-linejoin="round">Ryman &amp; Hot Chicken</text><circle cx="655.9" cy="128.4" r="12.0" fill="#E28B3E" opacity="0.22"/><circle cx="655.9" cy="128.4" r="6.0" fill="#F4EDE4" stroke="#E28B3E" stroke-width="2.6"/><text x="641.9" y="122.4" fill="#F4EDE4" font-size="15.5" font-weight="700" text-anchor="end" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4.5" stroke-linejoin="round">Memphis</text><text x="641.9" y="137.4" fill="#E28B3E" font-size="11" font-weight="600" letter-spacing="0.4" text-anchor="end" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4" stroke-linejoin="round">Sun Studio &amp; Ribs</text><circle cx="600.7" cy="302.6" r="12.0" fill="#E28B3E" opacity="0.22"/><circle cx="600.7" cy="302.6" r="6.0" fill="#F4EDE4" stroke="#E28B3E" stroke-width="2.6"/><text x="586.7" y="306.6" fill="#F4EDE4" font-size="15.5" font-weight="700" text-anchor="end" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4.5" stroke-linejoin="round">Delta &amp; Natchez</text><text x="586.7" y="321.6" fill="#E28B3E" font-size="11" font-weight="600" letter-spacing="0.4" text-anchor="end" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4" stroke-linejoin="round">Blues &amp; River Bluffs</text><circle cx="654.9" cy="380.7" r="12.0" fill="#E28B3E" opacity="0.22"/><circle cx="654.9" cy="380.7" r="6.0" fill="#F4EDE4" stroke="#E28B3E" stroke-width="2.6"/><text x="668.9" y="386.7" fill="#F4EDE4" font-size="15.5" font-weight="700" text-anchor="start" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4.5" stroke-linejoin="round">New Orleans</text><text x="668.9" y="401.7" fill="#E28B3E" font-size="11" font-weight="600" letter-spacing="0.4" text-anchor="start" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4" stroke-linejoin="round">Jazz &amp; Creole</text><circle cx="438.9" cy="390.0" r="12.0" fill="#E28B3E" opacity="0.22"/><circle cx="438.9" cy="390.0" r="6.0" fill="#F4EDE4" stroke="#E28B3E" stroke-width="2.6"/><text x="438.9" y="412.0" fill="#F4EDE4" font-size="15.5" font-weight="700" text-anchor="middle" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4.5" stroke-linejoin="round">Bayou &amp; Houston</text><text x="438.9" y="427.0" fill="#E28B3E" font-size="11" font-weight="600" letter-spacing="0.4" text-anchor="middle" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4" stroke-linejoin="round">Swamps &amp; NASA</text><circle cx="342.1" cy="365.4" r="13.5" fill="#E28B3E" opacity="0.22"/><circle cx="342.1" cy="365.4" r="7.5" fill="#F4EDE4" stroke="#E28B3E" stroke-width="2.6"/><text x="330.1" y="353.4" fill="#F4EDE4" font-size="15.5" font-weight="700" text-anchor="end" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4.5" stroke-linejoin="round">Austin &amp; Lockhart</text><text x="330.1" y="368.4" fill="#E28B3E" font-size="11" font-weight="600" letter-spacing="0.4" text-anchor="end" font-family="var(--font-sans)" paint-order="stroke" stroke="#151211" stroke-width="4" stroke-linejoin="round">Springs &amp; Brisket</text></g>
+</svg></div>
+    <div class="ribbon"><div class="rib-item"><span class="rib-nights">Chapter 01</span><span class="rib-city">Nashville</span><span class="rib-note">Broadway &amp; hot chicken</span></div><div class="rib-item"><span class="rib-nights">Chapter 02</span><span class="rib-city">Memphis</span><span class="rib-note">Sun Studio &amp; pork ribs</span></div><div class="rib-item"><span class="rib-nights">Chapter 03</span><span class="rib-city">Delta &amp; Natchez</span><span class="rib-note">Juke joints &amp; bluffs</span></div><div class="rib-item"><span class="rib-nights">Chapter 04</span><span class="rib-city">New Orleans</span><span class="rib-note">French Quarter &amp; jazz</span></div><div class="rib-item"><span class="rib-nights">Chapter 05</span><span class="rib-city">Bayou &amp; Houston</span><span class="rib-note">Cypress &amp; Saturn V</span></div><div class="rib-item"><span class="rib-nights">Chapter 06</span><span class="rib-city">Austin</span><span class="rib-note">Springs &amp; brisket belt</span></div></div>
+  </div>
+</section>
+<section class="slide slide-hero" data-index="2" data-title="Nashville · Lower Broadway" data-chip="Nashville · 1 of 3">
+  <div class="bg-photo kb-zoom" data-bg="nashville_neon" style="background-position:center center"></div>
+  <div class="scrim-hero"></div>
+  <div class="photo-tag photo-tag-top">Lower Broadway at twilight, Nashville</div>
+  <div class="hero-bottom">
+    <div class="hero-copy">
+      <div class="eyebrow">Chapter 01 · Nashville, Tennessee</div>
+      <h2 class="hero-title">Neon Lights &amp; Rooftop Guitars</h2>
+      <p class="hero-desc">Kick off where live bands play from morning until midnight behind glowing honky-tonk marquees, with wide sunset views across the Cumberland River.</p>
+      <div class="pills"><span class="pill">Lower Broadway</span><span class="pill">Live Honky-Tonks</span><span class="pill">Cumberland Skyline</span></div>
+    </div>
+    <div class="hero-inset">
+    <img data-src="nashville_skyline" alt="Pedestrian bridge &amp; Nashville riverfront" style="object-position:center center">
+    <div class="inset-cap">Pedestrian bridge &amp; Nashville riverfront</div>
+  </div>
+  </div>
+</section>
+<section class="slide slide-diptych" data-index="3" data-title="Nashville · Ryman &amp; Parthenon" data-chip="Nashville · 2 of 3">
+  <div class="dip-grid">
+    <div class="dip-pane">
+      <img data-src="nash_ryman_live" alt="Live concert night inside Ryman Auditorium" style="object-position:center center">
+      <div class="photo-tag photo-tag-top">Live concert night inside Ryman Auditorium</div>
+    </div>
+    <div class="dip-pane">
+      <img data-src="nash_parthenon" alt="Centennial Park Parthenon, Nashville" style="object-position:center center">
+      <div class="photo-tag photo-tag-top-right">Centennial Park Parthenon, Nashville</div>
+    </div>
+  </div>
+  <div class="scrim-diptych"></div>
+  <div class="dip-overlay">
+    <div class="eyebrow">Nashville · Music Heritage &amp; Parks</div>
+    <h2 class="hero-title">Historic Pews &amp; Unexpected Landmarks</h2>
+    <p class="hero-desc">Hear acoustic music in the oak pews of the 1892 Ryman Auditorium, then stroll out to Centennial Park where a full-scale Greek Parthenon rises over green lawns.</p>
+    <div class="pills"><span class="pill">Ryman Auditorium</span><span class="pill">Centennial Park Parthenon</span><span class="pill">Johnny Cash Museum</span><span class="pill">East Nashville</span></div>
+  </div>
+</section>
+<section class="slide slide-split" data-index="4" data-title="Nashville · Hot Chicken &amp; Tables" data-chip="Nashville · 3 of 3">
+  <div class="split-place">
+    <img data-src="nash_ryman_ext" alt="Historic red-brick Ryman Auditorium" style="object-position:center center">
+    <div class="photo-tag photo-tag-top">Historic red-brick Ryman Auditorium</div>
+  </div>
+  <div class="split-side">
+    <div class="side-copy">
+      <div class="eyebrow">Nashville · What to Taste</div>
+      <h2 class="stop-title">Blistering Hot Chicken &amp; Classic Counters</h2>
+      <p class="stop-desc">Start your Southern eating with cayenne-slicked hot chicken on white bread at Prince&#x27;s, cafeteria meat-and-three trays at Arnold&#x27;s, and Michelin-starred dinners.</p>
+      <div class="pills"><span class="pill">Prince&#x27;s Hot Chicken</span><span class="pill">Hattie B&#x27;s</span><span class="pill">Arnold&#x27;s Country Kitchen</span><span class="pill">Locust ★ &amp; Bastion ★</span></div>
+    </div>
+    <div class="side-plate">
+      <img data-src="food_hot_chicken" alt="Prince&#x27;s Hot Chicken on white bread with pickles" style="object-position:center center">
+      <div class="photo-tag photo-tag-br">Prince&#x27;s Hot Chicken on white bread with pickles</div>
+    </div>
+  </div>
+</section>
+<section class="slide slide-diptych" data-index="5" data-title="Memphis · Sun Studio &amp; Beale" data-chip="Memphis · 1 of 3">
+  <div class="dip-grid">
+    <div class="dip-pane">
+      <img data-src="mem_sunstudio" alt="Sun Studio facade, birthplace of rock &amp; roll" style="object-position:center center">
+      <div class="photo-tag photo-tag-top">Sun Studio facade, birthplace of rock &amp; roll</div>
+    </div>
+    <div class="dip-pane">
+      <img data-src="mem_sun_mic" alt="Vintage studio microphone inside Sun Studio" style="object-position:center center">
+      <div class="photo-tag photo-tag-top-right">Vintage studio microphone inside Sun Studio</div>
+    </div>
+  </div>
+  <div class="scrim-diptych"></div>
+  <div class="dip-overlay">
+    <div class="eyebrow">Chapter 02 · Memphis, Tennessee</div>
+    <h2 class="hero-title">Where Rock &amp; Roll Was Recorded</h2>
+    <p class="hero-desc">Stand on the taped floor inside tiny Sun Studio where Elvis Presley, Johnny Cash, and Jerry Lee Lewis cut their first records, then walk the glowing neon strip of Beale Street.</p>
+    <div class="pills"><span class="pill">Sun Studio</span><span class="pill">Beale Street Neon</span><span class="pill">Stax Soul Museum</span><span class="pill">Live Blues Clubs</span></div>
+  </div>
+</section>
+<section class="slide slide-hero" data-index="6" data-title="Memphis · Civil Rights History" data-chip="Memphis · 2 of 3">
+  <div class="bg-photo kb-zoom" data-bg="mem_lorraine" style="background-position:center center"></div>
+  <div class="scrim-hero"></div>
+  <div class="photo-tag photo-tag-top">Lorraine Motel, National Civil Rights Museum, Memphis</div>
+  <div class="hero-bottom">
+    <div class="hero-copy">
+      <div class="eyebrow">Memphis · Moving American History</div>
+      <h2 class="hero-title">The Lorraine Motel &amp; The River</h2>
+      <p class="hero-desc">Visit the National Civil Rights Museum built around the preserved turquoise balconies and vintage Cadillacs of the Lorraine Motel, one of the most powerful historic sites in America.</p>
+      <div class="pills"><span class="pill">National Civil Rights Museum</span><span class="pill">Lorraine Motel</span><span class="pill">Mississippi Riverfront</span><span class="pill">Peabody Hotel</span></div>
+    </div>
+    
+  </div>
+</section>
+<section class="slide slide-split flipped" data-index="7" data-title="Memphis · Dry-Rub Ribs" data-chip="Memphis · 3 of 3">
+  <div class="split-place">
+    <img data-src="memphis_wide" alt="Beale Street historic district, Memphis" style="object-position:center center">
+    <div class="photo-tag photo-tag-top-right">Beale Street historic district, Memphis</div>
+  </div>
+  <div class="split-side">
+    <div class="side-copy">
+      <div class="eyebrow">Memphis · What to Taste</div>
+      <h2 class="stop-title">Dry-Rub Ribs, Smoked Bologna &amp; Soul</h2>
+      <p class="stop-desc">Memphis is pork territory: dry-rubbed and glazed ribs, smoky chopped-pork sandwiches at Payne&#x27;s, barbecue spaghetti at The Bar-B-Q Shop, and crisp spicy fried chicken at Gus&#x27;s.</p>
+      <div class="pills"><span class="pill">Cozy Corner</span><span class="pill">Payne&#x27;s Bar-B-Que</span><span class="pill">The Bar-B-Q Shop</span><span class="pill">Rendezvous</span><span class="pill">Gus&#x27;s Fried Chicken</span></div>
+    </div>
+    <div class="side-plate">
+      <img data-src="food_memphis_ribs" alt="Smoky Memphis-style pork ribs" style="object-position:center center">
+      <div class="photo-tag photo-tag-bl">Smoky Memphis-style pork ribs</div>
+    </div>
+  </div>
+</section>
+<section class="slide slide-diptych" data-index="8" data-title="Clarksdale · Blues Juke Joints" data-chip="Delta &amp; Natchez · 1 of 3">
+  <div class="dip-grid">
+    <div class="dip-pane">
+      <img data-src="clarksdale_sign" alt="Ground Zero Blues Club neon, Clarksdale" style="object-position:center center">
+      <div class="photo-tag photo-tag-top">Ground Zero Blues Club neon, Clarksdale</div>
+    </div>
+    <div class="dip-pane">
+      <img data-src="clarksdale_inside" alt="Inside Ground Zero Blues Club, Clarksdale" style="object-position:center center">
+      <div class="photo-tag photo-tag-top-right">Inside Ground Zero Blues Club, Clarksdale</div>
+    </div>
+  </div>
+  <div class="scrim-diptych"></div>
+  <div class="dip-overlay">
+    <div class="eyebrow">Chapter 03 · Clarksdale, Mississippi</div>
+    <h2 class="hero-title">Crossroads of the Delta Blues</h2>
+    <p class="hero-desc">Follow Highway 61 deep into flat cotton country to Clarksdale, where hand-scrawled walls, cold beer, and gritty electric blues echo nightly inside Ground Zero Blues Club.</p>
+    <div class="pills"><span class="pill">Ground Zero Blues Club</span><span class="pill">Highway 61 Blues Trail</span><span class="pill">Delta Blues Museum</span><span class="pill">Oxford College Town</span></div>
+  </div>
+</section>
+<section class="slide slide-diptych" data-index="9" data-title="Natchez · Trace &amp; Mansions" data-chip="Delta &amp; Natchez · 2 of 3">
+  <div class="dip-grid">
+    <div class="dip-pane">
+      <img data-src="natchez_trace" alt="Sweeping arches of the Natchez Trace Parkway" style="object-position:center center">
+      <div class="photo-tag photo-tag-top">Sweeping arches of the Natchez Trace Parkway</div>
+    </div>
+    <div class="dip-pane">
+      <img data-src="natchez_longwood" alt="Longwood Mansion, historic Natchez" style="object-position:center center">
+      <div class="photo-tag photo-tag-top-right">Longwood Mansion, historic Natchez</div>
+    </div>
+  </div>
+  <div class="scrim-diptych"></div>
+  <div class="dip-overlay">
+    <div class="eyebrow">Mississippi · Scenic Parkway &amp; Architecture</div>
+    <h2 class="hero-title">Forest Parkways &amp; River-Bluff Mansions</h2>
+    <p class="hero-desc">Cruise tree-lined curves along the historic Natchez Trace Parkway and explore Natchez&#x27;s extraordinary antebellum architecture, including the unfinished octagonal dome of Longwood.</p>
+    <div class="pills"><span class="pill">Natchez Trace Parkway</span><span class="pill">Longwood Octagonal Mansion</span><span class="pill">Historic Natchez Bluffs</span><span class="pill">Under-the-Hill</span></div>
+  </div>
+</section>
+<section class="slide slide-split" data-index="10" data-title="Delta · Sunset &amp; Tamales" data-chip="Delta &amp; Natchez · 3 of 3">
+  <div class="split-place">
+    <img data-src="natchez_sunset" alt="Golden sunset over the Mississippi River at Natchez" style="object-position:center center">
+    <div class="photo-tag photo-tag-top">Golden sunset over the Mississippi River at Natchez</div>
+  </div>
+  <div class="split-side">
+    <div class="side-copy">
+      <div class="eyebrow">Mississippi · Sunset &amp; Flavors</div>
+      <h2 class="stop-title">Mississippi Sunsets &amp; Delta Hot Tamales</h2>
+      <p class="stop-desc">Watch the sun sink wide across the Mississippi River from Natchez bluffs, and taste uniquely Delta food: simmering corn-husk hot tamales in Clarksdale and hand-cut steaks at Doe&#x27;s.</p>
+      <div class="pills"><span class="pill">Natchez River Sunsets</span><span class="pill">Hicks&#x27; Hot Tamales</span><span class="pill">Doe&#x27;s Eat Place</span><span class="pill">Fat Mama&#x27;s Tamales</span></div>
+    </div>
+    <div class="side-plate">
+      <img data-src="clarksdale_tamales" alt="Authentic Mississippi Delta hot tamales, Clarksdale" style="object-position:center center">
+      <div class="photo-tag photo-tag-br">Authentic Mississippi Delta hot tamales, Clarksdale</div>
+    </div>
+  </div>
+</section>
+<section class="slide slide-hero" data-index="11" data-title="New Orleans · French Quarter" data-chip="New Orleans · 1 of 3">
+  <div class="bg-photo kb-zoom" data-bg="nola_cathedral" style="background-position:center center"></div>
+  <div class="scrim-hero"></div>
+  <div class="photo-tag photo-tag-top">St. Louis Cathedral &amp; Jackson Square</div>
+  <div class="hero-bottom">
+    <div class="hero-copy">
+      <div class="eyebrow">Chapter 04 · New Orleans, Louisiana</div>
+      <h2 class="hero-title">Cathedral Spires &amp; Pastel Streets</h2>
+      <p class="hero-desc">Arrive in America&#x27;s most atmospheric neighborhood: palm-filled courtyards hidden behind wooden shutters, gallery-lined Royal Street, and artists painting around Jackson Square.</p>
+      <div class="pills"><span class="pill">Jackson Square</span><span class="pill">Royal Street</span><span class="pill">Hidden Courtyards</span><span class="pill">Garden District</span></div>
+    </div>
+    <div class="hero-inset">
+    <img data-src="nola_royal" alt="Pastel Creole cottages in the French Quarter" style="object-position:center center">
+    <div class="inset-cap">Pastel Creole cottages in the French Quarter</div>
+  </div>
+  </div>
+</section>
+<section class="slide slide-diptych" data-index="12" data-title="New Orleans · Streetcars &amp; Brass" data-chip="New Orleans · 2 of 3">
+  <div class="dip-grid">
+    <div class="dip-pane">
+      <img data-src="nola_streetcar" alt="St. Charles Avenue streetcar under live oaks" style="object-position:center center">
+      <div class="photo-tag photo-tag-top">St. Charles Avenue streetcar under live oaks</div>
+    </div>
+    <div class="dip-pane">
+      <img data-src="nola_brass" alt="Brass band rolling through New Orleans" style="object-position:center center">
+      <div class="photo-tag photo-tag-top-right">Brass band rolling through New Orleans</div>
+    </div>
+  </div>
+  <div class="scrim-diptych"></div>
+  <div class="dip-overlay">
+    <div class="eyebrow">New Orleans · Rhythm &amp; Oak Alleys</div>
+    <h2 class="hero-title">Streetcars Under Oaks &amp; Street Jazz</h2>
+    <p class="hero-desc">Clatter down St. Charles Avenue on vintage wooden streetcars, admire grand Garden District porches, and let spontaneous Frenchmen Street brass bands set the pace of the night.</p>
+    <div class="pills"><span class="pill">St. Charles Streetcar</span><span class="pill">Frenchmen Street Brass</span><span class="pill">Garden District</span><span class="pill">Oak Alley River Road</span></div>
+  </div>
+</section>
+<section class="slide slide-split flipped" data-index="13" data-title="New Orleans · Po-Boys &amp; Beignets" data-chip="New Orleans · 3 of 3">
+  <div class="split-place">
+    <img data-src="nola_balconies" alt="Wrought-iron balconies in the French Quarter" style="object-position:center center">
+    <div class="photo-tag photo-tag-top-right">Wrought-iron balconies in the French Quarter</div>
+  </div>
+  <div class="split-side">
+    <div class="side-copy">
+      <div class="eyebrow">New Orleans · What to Taste</div>
+      <h2 class="stop-title">Po-Boys, Gumbo, Oysters &amp; Jazz Brunch</h2>
+      <p class="stop-desc">Follow warm Café du Monde beignets with dripping roast-beef po-boys at Parkway, dark-roux gumbo at Dooky Chase&#x27;s, cold Casamento&#x27;s oysters, and festive Commander&#x27;s Palace brunch.</p>
+      <div class="pills"><span class="pill">Parkway Po-Boys</span><span class="pill">Central Grocery Muffuletta</span><span class="pill">Café du Monde</span><span class="pill">Casamento&#x27;s &amp; Dakar ★</span></div>
+    </div>
+    <div class="side-plate">
+      <img data-src="food_poboy" alt="Loaded New Orleans roast-beef debris po-boy" style="object-position:center center">
+      <div class="photo-tag photo-tag-bl">Loaded New Orleans roast-beef debris po-boy</div>
+    </div>
+  </div>
+</section>
+<section class="slide slide-diptych" data-index="14" data-title="Louisiana Bayous · Wild Swamps" data-chip="Bayou &amp; Houston · 1 of 3">
+  <div class="dip-grid">
+    <div class="dip-pane">
+      <img data-src="bayou_cypress" alt="Moss-draped cypress trunks, Atchafalaya Basin" style="object-position:center center">
+      <div class="photo-tag photo-tag-top">Moss-draped cypress trunks, Atchafalaya Basin</div>
+    </div>
+    <div class="dip-pane">
+      <img data-src="bayou_egrets" alt="White egrets perched over quiet Louisiana water" style="object-position:center center">
+      <div class="photo-tag photo-tag-top-right">White egrets perched over quiet Louisiana water</div>
+    </div>
+  </div>
+  <div class="scrim-diptych"></div>
+  <div class="dip-overlay">
+    <div class="eyebrow">Chapter 05 · Atchafalaya Basin, Louisiana</div>
+    <h2 class="hero-title">Spanish Moss &amp; Silent Cypress Water</h2>
+    <p class="hero-desc">Drift past towering cypress knees and nesting white egrets in Cajun Country, where misty bayou reflections feel worlds apart from big-city neon.</p>
+    <div class="pills"><span class="pill">Atchafalaya Cypress</span><span class="pill">White Egrets &amp; Wildlife</span><span class="pill">Cajun Swamp Country</span></div>
+  </div>
+</section>
+<section class="slide slide-hero" data-index="15" data-title="Houston · Moon Rockets &amp; Parks" data-chip="Bayou &amp; Houston · 2 of 3">
+  <div class="bg-photo kb-zoom" data-bg="hou_nasa" style="background-position:center center"></div>
+  <div class="scrim-hero"></div>
+  <div class="photo-tag photo-tag-top">Apollo Saturn V moon rocket at Space Center Houston</div>
+  <div class="hero-bottom">
+    <div class="hero-copy">
+      <div class="eyebrow">Houston, Texas · Science &amp; Skyline</div>
+      <h2 class="hero-title">Apollo Rockets &amp; Bayou Greenbelts</h2>
+      <p class="hero-desc">Stand underneath the colossal F-1 engines of a real Apollo Saturn V moon rocket at Space Center Houston, then unwind along Buffalo Bayou&#x27;s skyline trails.</p>
+      <div class="pills"><span class="pill">Space Center Houston</span><span class="pill">Apollo Saturn V</span><span class="pill">Buffalo Bayou Park</span><span class="pill">Menil Art Collection</span></div>
+    </div>
+    <div class="hero-inset">
+    <img data-src="houston_skyline" alt="Buffalo Bayou Park framing the Houston skyline" style="object-position:center center">
+    <div class="inset-cap">Buffalo Bayou Park framing the Houston skyline</div>
+  </div>
+  </div>
+</section>
+<section class="slide slide-split" data-index="16" data-title="Boudin to Texas Smoke" data-chip="Bayou &amp; Houston · 3 of 3">
+  <div class="split-place">
+    <img data-src="food_boudin" alt="Golden fried Cajun boudin balls, Acadiana" style="object-position:center center">
+    <div class="photo-tag photo-tag-top">Golden fried Cajun boudin balls, Acadiana</div>
+  </div>
+  <div class="split-side">
+    <div class="side-copy">
+      <div class="eyebrow">Acadiana &amp; Houston · What to Taste</div>
+      <h2 class="stop-title">Cajun Boudin Into Houston&#x27;s Kitchens</h2>
+      <p class="stop-desc">Grab steaming boudin balls and cracklins along Scott&#x27;s Boudin Trail in Louisiana, then step into Houston&#x27;s legendary food mix: Truth BBQ, Viet-Tex smokehouses, and craft tacos.</p>
+      <div class="pills"><span class="pill">Scott Boudin Trail</span><span class="pill">Billy&#x27;s &amp; Best Stop</span><span class="pill">Truth BBQ (#9 TX)</span><span class="pill">CorkScrew ★ &amp; Global Dining</span></div>
+    </div>
+    <div class="side-plate">
+      <img data-src="food_tx_tacos" alt="Vibrant Texas street tacos &amp; bold global spice" style="object-position:center center">
+      <div class="photo-tag photo-tag-br">Vibrant Texas street tacos &amp; bold global spice</div>
+    </div>
+  </div>
+</section>
+<section class="slide slide-hero" data-index="17" data-title="Austin · Sunset &amp; Capitol" data-chip="Austin &amp; Lockhart · 1 of 3">
+  <div class="bg-photo kb-zoom" data-bg="austin_sunset" style="background-position:center 45%"></div>
+  <div class="scrim-hero"></div>
+  <div class="photo-tag photo-tag-top">Golden sunset over Lady Bird Lake, Austin</div>
+  <div class="hero-bottom">
+    <div class="hero-copy">
+      <div class="eyebrow">Chapter 06 · Austin &amp; Central Texas</div>
+      <h2 class="hero-title">Golden Hour Over Lady Bird Lake</h2>
+      <p class="hero-desc">Kayak calm downtown water as the Austin skyline glows amber, explore the pink-granite Texas Capitol dome, and watch a cloud of bats stream off Congress Bridge at sunset.</p>
+      <div class="pills"><span class="pill">Lady Bird Lake</span><span class="pill">Congress Bridge Bats</span><span class="pill">Texas State Capitol</span><span class="pill">South Congress</span></div>
+    </div>
+    <div class="hero-inset">
+    <img data-src="aus_capitol" alt="Pink-granite Texas State Capitol, Austin" style="object-position:center center">
+    <div class="inset-cap">Pink-granite Texas State Capitol, Austin</div>
+  </div>
+  </div>
+</section>
+<section class="slide slide-diptych" data-index="18" data-title="Austin · Springs &amp; Lockhart" data-chip="Austin &amp; Lockhart · 2 of 3">
+  <div class="dip-grid">
+    <div class="dip-pane">
+      <img data-src="aus_bartonsprings" alt="Turquoise natural waters of Barton Springs Pool" style="object-position:center center">
+      <div class="photo-tag photo-tag-top">Turquoise natural waters of Barton Springs Pool</div>
+    </div>
+    <div class="dip-pane">
+      <img data-src="lockhart_square" alt="Caldwell County Courthouse, Lockhart" style="object-position:center center">
+      <div class="photo-tag photo-tag-top-right">Caldwell County Courthouse, Lockhart</div>
+    </div>
+  </div>
+  <div class="scrim-diptych"></div>
+  <div class="dip-overlay">
+    <div class="eyebrow">Central Texas · Swimming Holes &amp; Heritage Towns</div>
+    <h2 class="hero-title">Natural Springs &amp; Courthouse Squares</h2>
+    <p class="hero-desc">Dive into clear emerald water at spring-fed Barton Springs Pool with the skyline behind the trees, then explore Lockhart&#x27;s historic sandstone square and century-old brick pits.</p>
+    <div class="pills"><span class="pill">Barton Springs Pool</span><span class="pill">Lockhart Courthouse Square</span><span class="pill">Seguin</span><span class="pill">East Austin Honky-Tonks</span></div>
+  </div>
+</section>
+<section class="slide slide-split flipped" data-index="19" data-title="Austin &amp; Lockhart · Post-Oak Smoke" data-chip="Austin &amp; Lockhart · 3 of 3">
+  <div class="split-place">
+    <img data-src="food_franklin_line" alt="Morning lawn chairs outside Franklin Barbecue" style="object-position:center center">
+    <div class="photo-tag photo-tag-top-right">Morning lawn chairs outside Franklin Barbecue</div>
+  </div>
+  <div class="split-side">
+    <div class="side-copy">
+      <div class="eyebrow">Austin, Lockhart &amp; Seguin · What to Taste</div>
+      <h2 class="stop-title">The Crown Jewel of Texas Barbecue</h2>
+      <p class="stop-desc">Join the morning lawn-chair ritual at Franklin, taste Michelin-starred brisket at LeRoy &amp; Lewis and InterStellar, Burnt Bean (#1 TX), and towering butcher-paper trays in Lockhart.</p>
+      <div class="pills"><span class="pill">Franklin Barbecue</span><span class="pill">LeRoy &amp; Lewis ★ &amp; InterStellar ★</span><span class="pill">Burnt Bean Co. (#1 TX)</span><span class="pill">Black&#x27;s, Kreuz &amp; Barbs B Q</span></div>
+    </div>
+    <div class="side-plate">
+      <img data-src="food_blacks_tray" alt="Brisket, beef rib &amp; sausage at Black&#x27;s, Lockhart" style="object-position:center center">
+      <div class="photo-tag photo-tag-bl">Brisket, beef rib &amp; sausage at Black&#x27;s, Lockhart</div>
+    </div>
+  </div>
+</section>
+<section class="slide slide-finale" data-index="20" data-title="The Experience" data-chip="Option 03 · Blues, Bayous &amp; Brisket">
+  <div class="trip-row"><div class="trip-pane">
+      <img data-src="mem_sunstudio" alt="Music &amp; History" style="object-position:center center">
+      <div class="trip-scrim"></div>
+      <div class="trip-lbl">Music &amp; History</div>
+    </div><div class="trip-pane">
+      <img data-src="nola_cathedral" alt="French Quarter" style="object-position:center center">
+      <div class="trip-scrim"></div>
+      <div class="trip-lbl">French Quarter</div>
+    </div><div class="trip-pane">
+      <img data-src="food_tx_brisket" alt="Texas Brisket" style="object-position:center center">
+      <div class="trip-scrim"></div>
+      <div class="trip-lbl">Texas Brisket</div>
+    </div></div>
+  <div class="fin-body">
+    <div class="fin-head">
+      <div class="eyebrow">Option 03 · The Story</div>
+      <h2 class="fin-title">Where American music, river history, and wood smoke meet</h2>
+    </div>
+    <div class="fin-cols"><div class="fin-col"><div class="fin-k">Music &amp; history</div><div class="fin-v">The Ryman stage in Nashville, Sun Studio and the Lorraine Motel in Memphis, Clarksdale juke joints, Natchez mansions, and Apollo&#x27;s Saturn V rocket.</div></div><div class="fin-col"><div class="fin-k">What you&#x27;ll taste</div><div class="fin-v">Nashville hot chicken, Memphis dry-rub pork ribs, Delta hot tamales, New Orleans gumbo and po-boys, Cajun boudin, and Central Texas post-oak brisket.</div></div><div class="fin-col"><div class="fin-k">How it feels</div><div class="fin-v">An unmistakable American story told through sound and smoke: honky-tonks, raw Delta blues, marching brass bands, cypress stillness, and sunset over Austin.</div></div></div>
+  </div>
+</section>
+</main>
+
+<div class="chrome-bottom">
+  <div class="progress-track" id="progTrack" title="Click to jump">
+    <div class="progress-fill" id="progFill"></div>
+  </div>
+  <div class="nav-right">
+    <span class="counter" id="counter">01 / 21</span>
+    <button class="nav-arrow" id="btnPrev" aria-label="Previous slide">&#8592;</button>
+    <button class="nav-arrow" id="btnNext" aria-label="Next slide">&#8594;</button>
+  </div>
+</div>
+
+<div class="modal" id="modalOverview">
+  <div class="modal-bar">
+    <div class="modal-title">Option 3: Blues, Bayous &amp; Brisket</div>
+    <button class="icon-btn" data-close="modalOverview">Close (Esc)</button>
+  </div>
+  <div class="ov-grid"><button class="ov-card" data-jump="0" data-bg="memphis_beale"><div class="ov-scrim"></div><span class="ov-num">01</span><span class="ov-title">Cover</span></button><button class="ov-card" data-jump="1" style="background:linear-gradient(135deg,#1C1817,#151211)"><div class="ov-scrim"></div><span class="ov-num">02</span><span class="ov-title">The Journey</span></button><button class="ov-card" data-jump="2" data-bg="nashville_neon"><div class="ov-scrim"></div><span class="ov-num">03</span><span class="ov-title">Nashville · Lower Broadway</span></button><button class="ov-card" data-jump="3" data-bg="nash_ryman_live"><div class="ov-scrim"></div><span class="ov-num">04</span><span class="ov-title">Nashville · Ryman &amp; Parthenon</span></button><button class="ov-card" data-jump="4" data-bg="nash_ryman_ext"><div class="ov-scrim"></div><span class="ov-num">05</span><span class="ov-title">Nashville · Hot Chicken &amp; Tables</span></button><button class="ov-card" data-jump="5" data-bg="mem_sunstudio"><div class="ov-scrim"></div><span class="ov-num">06</span><span class="ov-title">Memphis · Sun Studio &amp; Beale</span></button><button class="ov-card" data-jump="6" data-bg="mem_lorraine"><div class="ov-scrim"></div><span class="ov-num">07</span><span class="ov-title">Memphis · Civil Rights History</span></button><button class="ov-card" data-jump="7" data-bg="memphis_wide"><div class="ov-scrim"></div><span class="ov-num">08</span><span class="ov-title">Memphis · Dry-Rub Ribs</span></button><button class="ov-card" data-jump="8" data-bg="clarksdale_sign"><div class="ov-scrim"></div><span class="ov-num">09</span><span class="ov-title">Clarksdale · Blues Juke Joints</span></button><button class="ov-card" data-jump="9" data-bg="natchez_trace"><div class="ov-scrim"></div><span class="ov-num">10</span><span class="ov-title">Natchez · Trace &amp; Mansions</span></button><button class="ov-card" data-jump="10" data-bg="natchez_sunset"><div class="ov-scrim"></div><span class="ov-num">11</span><span class="ov-title">Delta · Sunset &amp; Tamales</span></button><button class="ov-card" data-jump="11" data-bg="nola_cathedral"><div class="ov-scrim"></div><span class="ov-num">12</span><span class="ov-title">New Orleans · French Quarter</span></button><button class="ov-card" data-jump="12" data-bg="nola_streetcar"><div class="ov-scrim"></div><span class="ov-num">13</span><span class="ov-title">New Orleans · Streetcars &amp; Brass</span></button><button class="ov-card" data-jump="13" data-bg="nola_balconies"><div class="ov-scrim"></div><span class="ov-num">14</span><span class="ov-title">New Orleans · Po-Boys &amp; Beignets</span></button><button class="ov-card" data-jump="14" data-bg="bayou_cypress"><div class="ov-scrim"></div><span class="ov-num">15</span><span class="ov-title">Louisiana Bayous · Wild Swamps</span></button><button class="ov-card" data-jump="15" data-bg="hou_nasa"><div class="ov-scrim"></div><span class="ov-num">16</span><span class="ov-title">Houston · Moon Rockets &amp; Parks</span></button><button class="ov-card" data-jump="16" data-bg="food_boudin"><div class="ov-scrim"></div><span class="ov-num">17</span><span class="ov-title">Boudin to Texas Smoke</span></button><button class="ov-card" data-jump="17" data-bg="austin_sunset"><div class="ov-scrim"></div><span class="ov-num">18</span><span class="ov-title">Austin · Sunset &amp; Capitol</span></button><button class="ov-card" data-jump="18" data-bg="aus_bartonsprings"><div class="ov-scrim"></div><span class="ov-num">19</span><span class="ov-title">Austin · Springs &amp; Lockhart</span></button><button class="ov-card" data-jump="19" data-bg="food_franklin_line"><div class="ov-scrim"></div><span class="ov-num">20</span><span class="ov-title">Austin &amp; Lockhart · Post-Oak Smoke</span></button><button class="ov-card" data-jump="20" data-bg="mem_sunstudio"><div class="ov-scrim"></div><span class="ov-num">21</span><span class="ov-title">The Experience</span></button></div>
+</div>
+
+<div class="modal" id="modalCredits">
+  <div class="modal-bar">
+    <div class="modal-title">Real Location &amp; Dish Photography Credits</div>
+    <button class="icon-btn" data-close="modalCredits">Close (Esc)</button>
+  </div>
+  <ul class="credits-list"><li><strong>Beale Street neon at dusk, Memphis</strong> &middot; memphis_beale <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Lower Broadway at twilight, Nashville</strong> &middot; nashville_neon <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Pedestrian bridge &amp; Nashville riverfront</strong> &middot; nashville_skyline <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Live concert night inside Ryman Auditorium</strong> &middot; New Year&#x27;s Eve celebration Old Crow Medicine Show Ryman Auditorium downtown Nashville TN December 2024 01.jpg <span class="cr-meta">(Artaxerxes &middot; CC BY 4.0)</span></li><li><strong>Centennial Park Parthenon, Nashville</strong> &middot; Centennial Park and Parthenon Nashville TN 2013-12-28 014.jpg <span class="cr-meta">(Thomas R Machnitzki (thomasmachnitzki.com) &middot; CC BY 3.0)</span></li><li><strong>Historic red-brick Ryman Auditorium</strong> &middot; Ryman Auditorium.jpg <span class="cr-meta">(Daniel Schwen &middot; CC BY-SA 4.0)</span></li><li><strong>Prince&#x27;s Hot Chicken on white bread with pickles</strong> &middot; food_hot_chicken <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Sun Studio facade, birthplace of rock &amp; roll</strong> &middot; Facade of Sun Studio - Memphis - Tennessee - USA.jpg <span class="cr-meta">(Adam Jones, Ph.D. &middot; CC BY-SA 3.0)</span></li><li><strong>Vintage studio microphone inside Sun Studio</strong> &middot; Microphone and Standing Bass with Contemporary Photo - Sun Studio - Memphis - Tennessee - USA.jpg <span class="cr-meta">(Adam Jones, Ph.D. &middot; CC BY-SA 3.0)</span></li><li><strong>Lorraine Motel, National Civil Rights Museum, Memphis</strong> &middot; The Lorraine Motel, National Civil Rights Museum, Mulberry Street, Memphis, TN (53699293247).jpg <span class="cr-meta">(Warren LeMay from Chicago, IL, United States &middot; CC BY-SA 2.0)</span></li><li><strong>Beale Street historic district, Memphis</strong> &middot; memphis_wide <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Smoky Memphis-style pork ribs</strong> &middot; food_memphis_ribs <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Ground Zero Blues Club neon, Clarksdale</strong> &middot; clarksdale_sign <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Inside Ground Zero Blues Club, Clarksdale</strong> &middot; clarksdale_inside <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Sweeping arches of the Natchez Trace Parkway</strong> &middot; Natchez Trace Parkway Bridge.jpg <span class="cr-meta">(Author:Brent Moore &middot; CC BY 2.0)</span></li><li><strong>Longwood Mansion, historic Natchez</strong> &middot; Natchez - Longwood Mansion.jpg <span class="cr-meta">(P. Hughes &middot; CC BY-SA 4.0)</span></li><li><strong>Golden sunset over the Mississippi River at Natchez</strong> &middot; natchez_sunset <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Authentic Mississippi Delta hot tamales, Clarksdale</strong> &middot; Tamales in Clarksdale, MS.jpg <span class="cr-meta">(Wikimedia Commons &middot; CC BY-SA)</span></li><li><strong>St. Louis Cathedral &amp; Jackson Square</strong> &middot; nola_cathedral <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Pastel Creole cottages in the French Quarter</strong> &middot; nola_royal <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>St. Charles Avenue streetcar under live oaks</strong> &middot; nola_streetcar <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Brass band rolling through New Orleans</strong> &middot; Frenchmen MGD13PM Preservation Hall Band 2.JPG <span class="cr-meta">(Infrogmation of New Orleans &middot; CC BY-SA 3.0)</span></li><li><strong>Wrought-iron balconies in the French Quarter</strong> &middot; nola_balconies <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Loaded New Orleans roast-beef debris po-boy</strong> &middot; food_poboy <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Moss-draped cypress trunks, Atchafalaya Basin</strong> &middot; bayou_cypress <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>White egrets perched over quiet Louisiana water</strong> &middot; bayou_egrets <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Apollo Saturn V moon rocket at Space Center Houston</strong> &middot; Space Center Houston Saturn V.jpg <span class="cr-meta">(Leijurv &middot; CC BY-SA 4.0)</span></li><li><strong>Buffalo Bayou Park framing the Houston skyline</strong> &middot; houston_skyline <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Golden fried Cajun boudin balls, Acadiana</strong> &middot; food_boudin <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Vibrant Texas street tacos &amp; bold global spice</strong> &middot; food_tx_tacos <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Golden sunset over Lady Bird Lake, Austin</strong> &middot; austin_sunset <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Pink-granite Texas State Capitol, Austin</strong> &middot; TexasStateCapitol-2010-01.JPG <span class="cr-meta">(LoneStarMike &middot; CC BY 3.0)</span></li><li><strong>Turquoise natural waters of Barton Springs Pool</strong> &middot; 360 Barton Springs 5July08 (9).JPG <span class="cr-meta">(Downtown Austin &middot; Public domain)</span></li><li><strong>Caldwell County Courthouse, Lockhart</strong> &middot; lockhart_square <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Morning lawn chairs outside Franklin Barbecue</strong> &middot; food_franklin_line <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Brisket, beef rib &amp; sausage at Black&#x27;s, Lockhart</strong> &middot; food_blacks_tray <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li><li><strong>Texas Brisket</strong> &middot; food_tx_brisket <span class="cr-meta">(Wikimedia Commons &middot; Wikimedia Commons)</span></li></ul>
+</div>
+
+<script>
+(() => {
+  const imgPath = (slug) => 'img/' + slug + '.jpg';
+  function hydrateEl(root) {
+    if (!root || root.dataset.hydrated) return;
+    root.querySelectorAll('[data-src]').forEach(el => {
+      if (!el.src) { el.decoding = 'async'; el.src = imgPath(el.dataset.src); }
+    });
+    root.querySelectorAll('[data-bg]').forEach(el => {
+      if (!el.style.backgroundImage) el.style.backgroundImage = "url('" + imgPath(el.dataset.bg) + "')";
+    });
+    root.dataset.hydrated = '1';
+  }
+  function preloadAround(idx, slidesArr) {
+    const n = slidesArr.length;
+    [idx, (idx + 1) % n, (idx + 2) % n, (idx - 1 + n) % n].forEach(i => hydrateEl(slidesArr[i]));
+  }
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let cur = 0;
+
+  const counter = document.getElementById('counter');
+  const progFill = document.getElementById('progFill');
+  const progTrack = document.getElementById('progTrack');
+  const brandChip = document.getElementById('brandChip');
+  const modalOv = document.getElementById('modalOverview');
+  const modalCr = document.getElementById('modalCredits');
+
+  function go(n) {
+    cur = (n + total) % total;
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    counter.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    progFill.style.width = ((cur + 1) / total * 100) + '%';
+    brandChip.textContent = slides[cur].dataset.chip || '';
+    preloadAround(cur, slides);
+    history.replaceState(null, '', '#slide-' + (cur + 1));
+  }
+
+  preloadAround(0, slides);
+  const m = location.hash.match(/^#slide-(\d+)$/);
+  if (m) {
+    const idx = parseInt(m[1], 10) - 1;
+    if (idx >= 0 && idx < total) go(idx);
+  }
+  window.addEventListener('hashchange', () => {
+    const hm = location.hash.match(/^#slide-(\d+)$/);
+    if (hm) {
+      const idx = parseInt(hm[1], 10) - 1;
+      if (idx >= 0 && idx < total && idx !== cur) go(idx);
+    }
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('btnNext').addEventListener('click', () => go(cur + 1));
+  progTrack.addEventListener('click', (ev) => {
+    const r = progTrack.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(0.999, (ev.clientX - r.left) / r.width));
+    go(Math.floor(ratio * total));
+  });
+
+  document.getElementById('btnOverview').addEventListener('click', () => {
+    modalCr.classList.remove('open');
+    hydrateEl(modalOv);
+    modalOv.classList.toggle('open');
+  });
+  document.getElementById('btnCredits').addEventListener('click', () => {
+    modalOv.classList.remove('open');
+    modalCr.classList.toggle('open');
+  });
+  document.getElementById('btnFs').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.remove('open'));
+  });
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      go(parseInt(btn.dataset.jump, 10));
+      modalOv.classList.remove('open');
+    });
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') { modalOv.classList.remove('open'); modalCr.classList.remove('open'); return; }
+    if (ev.key === 'o' || ev.key === 'O') { modalCr.classList.remove('open'); hydrateEl(modalOv);
+    modalOv.classList.toggle('open'); return; }
+    if (ev.key === 'c' || ev.key === 'C') { modalOv.classList.remove('open'); modalCr.classList.toggle('open'); return; }
+    if (ev.key === 'f' || ev.key === 'F') { document.getElementById('btnFs').click(); return; }
+    if (modalOv.classList.contains('open') || modalCr.classList.contains('open')) return;
+    if (ev.key === 'ArrowRight' || ev.key === ' ' || ev.key === 'PageDown') { ev.preventDefault(); go(cur + 1); }
+    else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { ev.preventDefault(); go(cur - 1); }
+    else if (ev.key === 'Home') go(0);
+    else if (ev.key === 'End') go(total - 1);
+  });
+
+  let touchX = null, touchY = null;
+  document.addEventListener('touchstart', (ev) => {
+    if (ev.touches.length !== 1) return;
+    touchX = ev.changedTouches[0].clientX;
+    touchY = ev.changedTouches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', (ev) => {
+    if (touchX === null) return;
+    const dx = ev.changedTouches[0].clientX - touchX;
+    const dy = ev.changedTouches[0].clientY - touchY;
+    touchX = null; touchY = null;
+    if (modalOv.classList.contains('open') || modalCr.classList.contains('open')) return;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.35) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
