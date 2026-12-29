@@ -16,17 +16,17 @@ order: 5
 
 ## Earlier departures
 
-Both options keep the same desert celebration on Wednesday 22 September, three nights in Essaouira and the Tuesday flight home. Neither is included in the [baseline budget](../budget/).
+Both options keep the same desert celebration on Wednesday 22 September, three nights in Essaouira and the Tuesday flight home.
 
 ### Fri 17 Sep · More time in Fès
 
 **12 days · 11 nights · 8 days of leave.** The most relaxed option if an extra day off is possible. A half-day on Friday only works if the journey to Stansted leaves enough time.
 
-Fly direct from Stansted to Fès, provisionally **16:15–18:30**. An earlier fare check showed **£63 for two** before bags. Spend Saturday among the souks and Sunday exploring the Mellah and the gardens at Jnan Sbil. Stay three nights in Fès and one in Midelt.
+Fly direct from Stansted to Fès, provisionally **16:15–18:30**. Spend Saturday among the souks and Sunday exploring the Mellah and the gardens at Jnan Sbil. Stay three nights in Fès and one in Midelt.
 
 ### Sat 18 Sep · Via Rabat
 
-**11 days · 10 nights · 7 days of leave.** No nonstop to Fès appeared in the earlier search. The Stansted–Rabat alternative was **15:00–17:15**, **£118 for two** before bags.
+**11 days · 10 nights · 7 days of leave.** No nonstop to Fès appeared in the earlier search. The proposed Stansted–Rabat flight runs **15:00–17:15**.
 
 Allow for passport control, a taxi to the departure station and roughly three hours on a separately booked train to Fès. Verify the evening ONCF timetable, last connection, taxi and late check-in before committing. A flight delay could cost a night in Rabat. Sunday is the only full day in Fès.
 
@@ -34,14 +34,12 @@ Allow for passport control, a taxi to the departure station and roughly three ho
 
 - **Mon 20 Sep** · Collect the automatic in Fès. Take the Ifrane and Azrou stops at leisure and sleep in [Midelt](../hotels/#midelt). About 199 km and 3h 20m at the wheel.
 - **Tue 21 Sep** · Drive through the Ziz Valley to Merzouga. About 259 km and 4h at the wheel, leaving time for a longer lunch and a swim.
-- **Compare again** · Price a Monday 20 September pickup at both Fès city and airport for return at RAK on Tuesday 28 September. Add the extra room nights and meals, plus Rabat transfers if relevant. The earlier Tuesday pickup estimate no longer applies.
-
-The two outbound fare examples are snapshots from 29 December 2026. They exclude luggage and the flight home. Confirm prices and timetables afresh.
+- **Car hire** · For either earlier start, check rates for collection in Fès city or at the airport on Monday 20 September and return at RAK on Tuesday 28 September. Allow for the extra nights and meals, plus transfers if flying via Rabat.
 
 ## Once dates are chosen
 
 - **Car first.** Get a written one-way total for a comfortable automatic with room for the bag. Confirm collection hours, return location, excess, road restrictions, insurance and breakdown cover.
 - **Rooms.** Start with the sea-view terrace and the desert camp. Check cancellation dates, local taxes and meals for [all six stays](../hotels/).
-- **Desert.** Agree an overnight parking spot in Khamlia, two 4×4 journeys, a return time, the music visit and a price for a private table. Ask whether the sunset walk or camel ride costs extra.
+- **Desert.** Agree an overnight parking spot in Khamlia, two 4×4 journeys, a return time, the music visit and a private table for dinner. Ask whether the sunset walk or camel ride costs extra.
 - **Fès and Essaouira.** Arrange the airport pickup, porter and morning guide. Request the courtyard dinner, seafood table and hammam once the route is settled.
 - **Before leaving.** Check [documents and road advice](../practical-info/), download maps, confirm difficult access points with hosts and recheck both flights.

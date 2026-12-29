@@ -1,7 +1,7 @@
 ---
 title: Practical info
 description: Driving papers, offline directions, medina etiquette and the airport return.
-order: 7
+order: 6
 ---
 
 ## Driving in Morocco
@@ -19,12 +19,12 @@ For British citizens travelling as tourists, [current entry guidance](https://ww
 
 - **One shared bag** Check the weight allowance on both tickets. Pack essentials in cabin bags and a small daypack for the camp. Keep a light layer handy for the coast and the evening in the dunes.
 - **Offline access** Download the whole corridor from Fès to Essaouira. Save directions to the medina gates, hire desks, parking and camp meeting point before leaving Wi-Fi.
-- **Money** The Moroccan dirham (MAD) is a closed currency. Plan to get cash after landing and keep small notes for parking, taxis, porters and guides.
+- **On arrival** Get cash after landing and keep small notes for parking, taxis, porters and guides.
 - **Insurance** Check the route and activities against travel insurance, especially off-road transfers and any camel excursion. Keep assistance details accessible offline.
 
 ## In town
 
-- **At the medina gate** Agree the taxi fare or meter and the porter’s price before setting off. Save a photo of the gate so it’s easy to identify on the way back.
+- **At the medina gate** Agree the taxi fare or ask for the meter before setting off. Check the porter’s fee at the gate. Save a photo of the gate so it’s easy to identify on the way back.
 - **At a workshop** Ask before taking pictures and check the charge before stepping onto a viewing terrace. A simple “la, shukran” means “no, thank you”.
 - **At the hammam** Ask whether towels, soap and a scrub mitt are supplied. Confirm what to wear and whether the session is shared before choosing a time.
 - **At the coast** Take a windproof layer for the ramparts. Watch the sea and keep off exposed rocks in heavy swell.

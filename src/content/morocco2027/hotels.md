@@ -4,7 +4,7 @@ description: Six stays, from a courtyard riad to a private terrace over the harb
 order: 3
 ---
 
-**Nine nights for two.** These are shortlisted rooms. Confirm availability, total price, meals and cancellation terms with each host before committing.
+**Nine nights for two.** These are shortlisted rooms. Confirm availability, rates, meals and cancellation terms with each host before committing.
 
 ## Fès
 
@@ -21,7 +21,7 @@ A restored Fassi home with five suites, a courtyard for dinner and a roof terrac
 
 An air-conditioned double, a pool and a proper bed after the longest drive. Ask for a queen room, breakfast and the optional evening meal.
 
-- The [riad’s FAQ](https://riadmerzougadunes.com/faq) lists free private parking and checkout by 11:00. Swim in the morning or agree later pool access.
+- The [riad’s FAQ](https://riadmerzougadunes.com/faq) lists private parking and checkout by 11:00. Swim in the morning or agree later pool access.
 - Confirm the next day’s parking separately with the camp.
 
 ## Erg Chebbi
@@ -37,7 +37,7 @@ Look at the Deluxe tent for a private shower, shade on the terrace and air condi
 
 **23–24 Sep · 1 night · [Dar Essalama](https://daressalamadades.com/habitacion-double/)**
 
-The Asfi double in Aït Ouffi is a practical place to pause before the hairpins. The listed rate includes breakfast. Request a quiet room, dinner at the house and directions to its parking.
+The Asfi double in Aït Ouffi is a practical place to pause before the hairpins. Breakfast is included. Request a quiet room, dinner at the house and directions to its parking.
 
 - Follow the host’s location pin on the valley road from Boumalne Dadès. Arriving before dusk leaves time to settle in.
 
@@ -45,7 +45,7 @@ The Asfi double in Aït Ouffi is a practical place to pause before the hairpins.
 
 **24–25 Sep · 1 night · [Riad Caravane](https://www.riad-caravane.com/en/rooms-and-suites/)**
 
-The compact Gao double opens onto a terrace overlooking the ksar. The larger Agadez suite is worth comparing if the price difference is modest.
+The compact Gao double opens onto a terrace overlooking the ksar. For more space, ask about the Agadez suite.
 
 - The riad lists breakfast, a pool and private parking nearby. Confirm how to reach the pedestrian bridge and ask about dinner before heading out.
 
