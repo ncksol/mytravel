@@ -4,7 +4,7 @@ description: Courtyard suppers, a desert celebration and seafood beside the port
 order: 4
 ---
 
-A few meals worth planning around. Menus and prices are examples from the venues, with no reservations made. Recheck service days and quotes for September.
+These are ideas for the trip. No tables are booked. Check menus and opening days again before September.
 
 ## Fès
 
@@ -16,19 +16,19 @@ A few meals worth planning around. Menus and prices are examples from the venues
 ### [Dar Roumana](https://www.darroumana.com/restaurant)
 
 - **Monday dinner.** In the courtyard or adjoining salon, the kitchen combines Fassi market produce with French cooking. Ask about the day’s fish or slow-cooked main.
-- The published menu lists two courses at 330 MAD or three at 440 MAD, plus 10% tax. Reserve over breakfast. Last orders are currently 21:30, too tight for the Sunday arrival.
+- Choose two or three courses and reserve over breakfast. Last orders are currently 21:30, too tight for the Sunday arrival.
 
 ## On the road
 
 ### Midelt and Merzouga
 
 - **Tuesday.** In Midelt, make lunch a quick stop for grilled skewers, bread and tomato salad. Stock up on water before the Ziz Valley.
-- Request supper at [Riad Merzouga Dunes](https://riadmerzougadunes.com/faq) ahead of arrival. The riad currently quotes €15 per person for dinner. Confirm whether it’s included in the room offer.
+- Request supper at [Riad Merzouga Dunes](https://riadmerzougadunes.com/faq) ahead of arrival. Ask whether the room includes dinner.
 
 ### Khamlia and the dunes
 
 - **Wednesday lunch.** Ask in Khamlia about *medfouna*, a flatbread baked around a spiced filling and cut into wedges. Allow time for it to be made.
-- **Celebration dinner.** [Dihya’s camp guide](https://dihyadesertcamp.com/things-to-do-in-merzouga/) lists a private outdoor table for two at €75 each. Ask how it’s priced alongside the included dinner and what happens in strong wind. Leave a little time after sunset before sitting down.
+- **Celebration dinner.** [Dihya’s camp guide](https://dihyadesertcamp.com/things-to-do-in-merzouga/) describes a private outdoor table for two. Ask whether it’s included with dinner and where you’ll eat if the wind picks up. Leave a little time after sunset before sitting down.
 
 ### Dadès and Aït Ben Haddou
 
