@@ -15,6 +15,7 @@ Open [http://localhost:4321/mytravel](http://localhost:4321/mytravel)
 
 - `/` — Dark minimalist landing page with links to all trips
 - `/japan2026/` — Japan trip (Sep–Oct 2026) with Japanese-inspired design
+- `/morocco2027/` — Proposed September 2027 self-drive trip from Fès to the Atlantic
 - `/jersey2026/` — Jersey trip (May 2026) — Channel Islands, four-day weekend
 
 ## Pages Per Trip
