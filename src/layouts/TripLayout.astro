@@ -14,6 +14,7 @@ interface Props {
   tripSubtitle?: string;
   tripFooter?: string;
   navItems?: NavItem[];
+  theme?: 'morocco';
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   tripSubtitle = 'Tokyo & Kyoto',
   tripFooter = 'japan 2026 · built for travelers',
   navItems: navItemsProp,
+  theme,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -45,28 +47,34 @@ const navItems = navItemsProp ?? defaultNavItems;
 const currentNav = navItems.find(item => item.id === activeNav);
 ---
 
-<html lang="en">
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} — {tripTitle}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    {theme && currentNav && <base href={currentNav.href} />}
+    {!theme && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+      </>
+    )}
   </head>
   <body>
+    {theme && <a class="skip-link" href="#trip-content">Skip to content</a>}
     <div class="wrapper">
       <aside>
         <a href={`${base}/`} class="back-link">← All Travels</a>
         <h1 class="sidebar-title">
           <span class="subtitle">{tripSubtitle}</span>
-          {tripTitle.split(' ')[0]}<br />{tripTitle.split(' ').slice(1).join(' ')}
+          {tripTitle.split(' ')[0]}<br />{' '}{tripTitle.split(' ').slice(1).join(' ')}
         </h1>
         <nav>
           <ul>
             {navItems.map((item) => (
               <li>
-                <a href={item.href} class:list={[{ active: activeNav === item.id }]}>
+                <a href={item.href} aria-current={activeNav === item.id ? 'page' : undefined} class:list={[{ active: activeNav === item.id }]}>
                   {item.label}
                   <div class="nav-curve"></div>
                 </a>
@@ -76,11 +84,11 @@ const currentNav = navItems.find(item => item.id === activeNav);
         </nav>
       </aside>
 
-      <main>
+      <main id={theme ? 'trip-content' : undefined}>
         {currentNav && activeNav !== 'home' && (
           <div class="section-header">
             <h2>{currentNav.label}</h2>
-            <span class="kanji-stamp nav-stamp">{currentNav.stamp}</span>
+            <span class="kanji-stamp nav-stamp" aria-hidden="true">{currentNav.stamp}</span>
           </div>
         )}
 
@@ -95,7 +103,7 @@ const currentNav = navItems.find(item => item.id === activeNav);
     <button class="scroll-top" aria-label="Scroll to top">↑</button>
   <script>
     // Scroll active nav item into view on mobile (within nav only)
-    const active = document.querySelector('nav li a.active');
+    const active = document.querySelector<HTMLAnchorElement>('nav li a.active');
     if (active && window.innerWidth <= 900) {
       const ul = active.closest('ul');
       if (ul) {
@@ -111,7 +119,8 @@ const currentNav = navItems.find(item => item.id === activeNav);
         btn.classList.toggle('visible', window.scrollY > 400);
       }, { passive: true });
       btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
       });
     }
   </script>

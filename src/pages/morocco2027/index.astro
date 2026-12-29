@@ -1,0 +1,46 @@
+---
+import MoroccoLayout from '../../layouts/MoroccoLayout.astro';
+import { moroccoNavItems, prefix } from '../../lib/morocco-nav';
+
+const chapters = (await moroccoNavItems()).slice(1);
+const stats = [
+  ['9', 'Nights'],
+  ['2', 'Adults'],
+  ['1,535 km', 'Planned drive'],
+  ['£3,000', 'Target for two'],
+];
+---
+
+<MoroccoLayout activeNav="home">
+  <div class="hero">
+    <img src={`${prefix}/atlas.webp`} alt="" width="2021" height="778" fetchpriority="high" />
+    <div class="hero-copy">
+      <p>19–28 September 2027</p>
+      <h2>From Fès to<br />the Atlantic</h2>
+      <a href={`${prefix}/itinerary/`}>Explore the 10 days <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="trip-overview">
+    {stats.map(([value, label]) => (
+      <div class="stat-item">
+        <div class="stat-value">{value}</div>
+        <div class="stat-label">{label}</div>
+      </div>
+    ))}
+  </div>
+
+  <div class="trip-intro">
+    <p>Two nights inside the Fès medina, a night among the dunes of Erg Chebbi and a drive over the High Atlas to three slow nights in Essaouira.</p>
+    <p><strong>Proposed trip.</strong> Nothing booked yet. <a href={`${prefix}/bookings/#earlier-departures`}>Compare two earlier starts</a> to split the longest drive at Midelt.</p>
+  </div>
+
+  <div class="nav-grid">
+    {chapters.map(chapter => (
+      <a href={chapter.href} class="nav-card">
+        <span class="card-title">{chapter.label}<span aria-hidden="true">↗</span></span>
+        <span class="card-desc">{chapter.description}</span>
+      </a>
+    ))}
+  </div>
+</MoroccoLayout>

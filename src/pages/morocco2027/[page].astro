@@ -1,0 +1,49 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import { prefix } from '../../lib/morocco-nav';
+import MoroccoLayout from '../../layouts/MoroccoLayout.astro';
+import RouteMap from '../../components/morocco/RouteMap.astro';
+import DriveList from '../../components/morocco/DriveList.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('morocco2027');
+  const itinerary = pages.find(entry => entry.slug === 'itinerary')!;
+  const { headings } = await render(itinerary);
+  const days = headings.filter(({ depth }) => depth === 2);
+  return pages.map(entry => ({ params: { page: entry.slug }, props: { entry, days } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'morocco2027'>;
+  days: MarkdownHeading[];
+}
+
+const { entry, days } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<MoroccoLayout activeNav={entry.slug}>
+  {entry.slug === 'itinerary' && (
+    <div class="day-links" role="group" aria-label="Jump to a day in September">
+      {days.map(({ text, slug }) => (
+        <a href={`#${slug}`} aria-label={text}>
+          <span>{text.slice(0, 3)}</span>
+          {text.split(' ')[1]}
+        </a>
+      ))}
+    </div>
+  )}
+  {entry.slug === 'route' && (
+    <>
+      <RouteMap days={days} />
+      <DriveList />
+    </>
+  )}
+  {entry.slug === 'restaurants' && (
+    <img class="port" src={`${prefix}/essaouira.webp`} alt="Illustration of blue fishing boats in Essaouira harbour" />
+  )}
+  <article class={`content-card prose page-${entry.slug}`}>
+    <Content />
+  </article>
+</MoroccoLayout>

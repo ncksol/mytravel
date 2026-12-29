@@ -19,4 +19,13 @@ const menton2026 = defineCollection({
   schema: tripSchema,
 });
 
-export const collections = { japan2026, jersey2026, menton2026 };
+const morocco2027 = defineCollection({
+  type: 'content',
+  schema: tripSchema.extend({
+    title: z.string(),
+    description: z.string(),
+    order: z.number().int().positive(),
+  }),
+});
+
+export const collections = { japan2026, jersey2026, menton2026, morocco2027 };

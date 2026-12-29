@@ -1,0 +1,81 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { prefix } from '../../lib/morocco-nav';
+
+interface Props {
+  days: MarkdownHeading[];
+}
+const { days } = Astro.props;
+
+// Original schematic. Positions follow the coast and road corridor, with
+// the two directions between Marrakech and Essaouira separated for clarity.
+const pins = [
+  // First day at stop, name, marker x/y, label x/y
+  [1, 'Fès', 594, 43, 664, 54],
+  [3, 'Merzouga', 703, 386, 690, 454],
+  [5, 'Dadès', 486, 344, 463, 289],
+  [6, 'Aït Ben Haddou', 357, 392, 354, 461],
+  [7, 'Essaouira', 64, 338, 108, 414],
+  [10, 'Marrakech', 257, 327, 240, 271],
+] as const;
+const road = 'M594 43 586 75 582 102 569 112 586 136 590 156 598 185 623 201 636 216 649 250 663 267 657 289 677 309 686 318 679 347 675 365 703 386 704 393 675 365 614 370 575 384 559 358 535 337 528 329 535 337 513 344 484 355 486 344 492 336 484 355 468 369 421 391 383 407 359 400 357 392 359 400 341 396 325 379 330 364 328 354 317 335 297 331 282 323 264 316 233 318 207 326 175 329 150 325 111 330 89 329 64 338';
+const back = 'M64 338 89 342 111 343 150 338 176 342 208 339 234 331 257 327';
+const peaks = [[254,390], [293,366], [373,326], [421,310], [477,233], [521,212], [521,150], [484,170], [551,176]];
+---
+
+<figure>
+  <svg class="atlas" viewBox="0 0 800 480" role="group" aria-label="Morocco route, from Fès to the Sahara, the Atlantic and Marrakech airport">
+    <defs>
+      <path id="peaks" d="M-30 9 -13 -12 -4 -2 6 -18 30 9 M-18 -6 -13 -3 -9 -7 M0 -9 6 -5 12 -11 M-4 -2 -11 9"/>
+      <pattern id="dots" patternUnits="userSpaceOnUse" width="17" height="15">
+        <circle cx="3" cy="5" r="1" fill="#99622d" opacity=".14"/>
+      </pattern>
+    </defs>
+    <g aria-hidden="true">
+      <path fill="#f8efd9" d="M0 0H800V480H0z"/>
+      <path fill="url(#dots)" d="M0 0H800V480H0z"/>
+      <path fill="#b4d6ce" stroke="#61958e" stroke-width="2" d="M-3 -3H414Q408 25 389 44L365 63 328 80 301 92 268 103Q232 115 223 127L205 133 196 133 190 150 145 194 118 217Q127 247 112 276L78 308 75 325 64 338 64 342 57 352 61 357Q55 381 59 387L59 417 50 441Q77 447 89 483H-3Z"/>
+      <g fill="none" stroke="#b38d61" stroke-width="2.3" opacity=".68">
+        {peaks.map(([x,y]) => <use href="#peaks" x={x} y={y}/>)}
+      </g>
+      <g transform="translate(83 89)" fill="#235452" text-anchor="middle">
+        <text y="-48" font-size="21">N</text>
+        <circle r="30" fill="none" stroke="#235452"/>
+        <path d="M0 -43 7 0 0 43 -7 0ZM-32 0 0 -4 32 0 0 4Z"/>
+      </g>
+      <text transform="translate(126 140) rotate(-29)" fill="#285f5c" font-size="22" font-style="italic" letter-spacing="3">Atlantic</text>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d={`${road} ${back}`} stroke="#fffaf0" stroke-width="11"/>
+        <path d={road} stroke="#a23e25" stroke-width="6"/>
+        <path d={back} stroke="#135754" stroke-width="6"/>
+      </g>
+      <path d="M139 326l20 -9v18Z" fill="#a23e25"/>
+      <path d="M191 341l-20 -9v18Z" fill="#135754"/>
+      <g fill="#67462b" font-size="21" font-style="italic" class="waypoints">
+        <circle cx="623" cy="201" r="5"/><text x="639" y="208">Midelt</text>
+        <circle cx="575" cy="384" r="5"/><text x="553" y="417">Alnif</text>
+        <circle cx="528" cy="329" r="5"/><text x="538" y="319">Todra</text>
+      </g>
+    </g>
+    {pins.map(([day, name, x, y, tx, ty], index) => (
+      <a href={`${prefix}/itinerary/#${days[day-1].slug}`} aria-label={`Stop ${index+1}, ${name} · day ${day}`}>
+        <circle cx={x} cy={y} r="48" fill="transparent"/>
+        <circle class="pin" cx={x} cy={y} r="23" fill={day === 10 ? '#135754' : '#852e1c'} stroke="#fffaf0" stroke-width="4"/>
+        <text x={x} y={y+9} font-size="27" font-weight="bold" fill="#fffaf0">{index+1}</text>
+        <text class="place" x={tx} y={ty} font-size="32" fill="#38251a" stroke="#f8efd9" stroke-width="7" paint-order="stroke" font-weight="bold">{name}</text>
+      </a>
+    ))}
+  </svg>
+  <figcaption>Choose a stop to open its arrival day. The lower teal line returns to Marrakech airport. Map not to scale.</figcaption>
+</figure>
+
+<style>
+  .atlas { display: block; width: 100%; height: auto; font-family: Georgia, serif; border-radius: var(--radius-outer); border: var(--stroke); }
+  .atlas a { text-anchor: middle; cursor: pointer; }
+  .atlas a:is(:hover, :focus-visible) .pin { stroke: #122d32; stroke-width: 6px; }
+  .atlas a:is(:hover, :focus-visible) .place { text-decoration: underline; }
+  figcaption { font-size: .9rem; color: var(--c-ink-light); margin-top: 10px; }
+  @media (max-width: 490px) {
+    .waypoints { display: none; }
+  }
+</style>

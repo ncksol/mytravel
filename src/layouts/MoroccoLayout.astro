@@ -1,0 +1,26 @@
+---
+import TripLayout from './TripLayout.astro';
+import { moroccoNavItems } from '../lib/morocco-nav';
+import '../styles/morocco.css';
+
+interface Props {
+  activeNav: string;
+}
+
+const { activeNav } = Astro.props;
+const navItems = await moroccoNavItems();
+const page = navItems.find(item => item.id === activeNav)!;
+---
+
+<TripLayout
+  title={page.label}
+  activeNav={activeNav}
+  tripPrefix="/morocco2027"
+  tripTitle="Morocco 2027"
+  tripSubtitle="10 days by road"
+  tripFooter="Morocco · 19–28 September 2027 · Proposed itinerary"
+  theme="morocco"
+  navItems={navItems}
+>
+  <slot />
+</TripLayout>
